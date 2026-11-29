@@ -25,8 +25,11 @@ export default function Navbar({
       <div className="container">
         <div className="navbar">
             <Link href="/" className="brand">
-              <img src="/logo.jpg" alt="Teddy and Tales Logo" className="brand-logo-img" />
-              <span>Teddy and Tales</span>
+              <img src="/logo.jpg" alt="Teddy and Tales And Treasure Hunt Logo" className="brand-logo-img" />
+              <span className="brand-text">
+                <span>Teddy and Tales</span>
+                <span className="brand-subtitle">And Treasure Hunt</span>
+              </span>
             </Link>
 
             <div className="search-bar-wrap">

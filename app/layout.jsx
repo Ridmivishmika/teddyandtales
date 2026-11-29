@@ -1,7 +1,7 @@
 import './globals.css';
 
 export const metadata = {
-  title: '🧸 Teddy and Tales — Children Plushies, Storybooks & School Stationery',
+  title: 'Teddy and Tales And Treasure Hunt — Children Plushies, Storybooks & School Stationery',
   description: 'A magical child-safe e-commerce experience for toys, stationery, books, and gift bundles.',
   icons: {
     icon: '/logo.jpg',

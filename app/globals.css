@@ -137,12 +137,26 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 700;
   font-family: var(--font-heading);
   color: var(--primary);
   user-select: none;
   text-decoration: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  margin-top: 2px;
 }
 
 .brand-logo-img {
@@ -1169,8 +1183,12 @@ button {
 }
 
 @media (max-width: 480px) {
-  .brand span {
+  .brand {
     font-size: 1.15rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.62rem;
   }
 
   .products-grid,
