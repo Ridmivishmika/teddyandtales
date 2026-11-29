@@ -430,9 +430,6 @@ export default function StorefrontPage() {
           <div>
             <h4 style={{ fontSize: '1rem', marginBottom: '14px', color: '#1a202c' }}>Help & Care</h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.88rem', color: 'var(--text-muted)' }}>
-              <li>Child-Safety Certifications</li>
-              <li>Shipping & Global Deliveries</li>
-              <li>Returns & Exchanges</li>
               <li>
                 <button
                   type="button"

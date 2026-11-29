@@ -45,9 +45,18 @@ export default function Navbar({
 
             <div className="nav-actions">
               <Link
-                href="/"
+                href="/#catalog-section"
                 className="btn-pill btn-secondary"
                 title="Browse full catalog products"
+                onClick={(e) => {
+                  if (typeof window !== 'undefined' && window.location.pathname === '/') {
+                    const el = document.getElementById('catalog-section');
+                    if (el) {
+                      e.preventDefault();
+                      el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }
+                }}
                 style={{ fontWeight: '700', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
                 <ShoppingBag size={17} />
@@ -64,17 +73,15 @@ export default function Navbar({
                 <span>Track Order</span>
               </button>
 
-              {buyerUser && (
-                <Link
-                  href="/orders"
-                  className="btn-pill btn-secondary"
-                  title="View your purchased items and live tracking"
-                  style={{ fontWeight: '700', textDecoration: 'none' }}
-                >
-                  <Package size={17} />
-                  <span>My Orders</span>
-                </Link>
-              )}
+              <Link
+                href="/orders"
+                className="btn-pill btn-secondary"
+                title="View your purchased items and live tracking"
+                style={{ fontWeight: '700', textDecoration: 'none' }}
+              >
+                <Package size={17} />
+                <span>My Purchases &amp; Orders</span>
+              </Link>
 
               {buyerUser ? (
                 <div style={{ position: 'relative' }}>

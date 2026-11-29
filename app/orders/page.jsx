@@ -310,7 +310,7 @@ export default function BuyerOrdersPage() {
 
           <div style={{ display: 'flex', gap: '10px' }}>
             <Link
-              href="/"
+              href="/#catalog-section"
               className="btn-pill btn-primary"
               style={{
                 textDecoration: 'none',
@@ -422,7 +422,7 @@ export default function BuyerOrdersPage() {
               You haven't placed any orders yet. Discover our adorable plushies, kawaii gel pens, and charming storybooks!
             </p>
             <Link
-              href="/"
+              href="/#catalog-section"
               className="btn-pill btn-primary"
               style={{ textDecoration: 'none', padding: '12px 28px', fontWeight: '700', fontSize: '0.92rem' }}
             >

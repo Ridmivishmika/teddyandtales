@@ -233,6 +233,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
   box-shadow: var(--shadow-sm);
 }
 
@@ -427,6 +428,7 @@ button {
 /* Category Filter Bar */
 .filter-section {
   padding: 24px 0 36px;
+  scroll-margin-top: 96px;
 }
 
 .category-pills {
