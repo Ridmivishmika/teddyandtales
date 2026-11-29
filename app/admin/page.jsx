@@ -693,7 +693,7 @@ export default function AdminPage() {
             >
               <img
                 src="/logo.jpg"
-                alt="TeddyandTales Logo"
+                alt="Teddy and Tales Logo"
                 style={{
                   width: '84px',
                   height: '84px',
@@ -922,7 +922,7 @@ export default function AdminPage() {
             <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '1.25rem', fontWeight: '800', color: '#ffffff', textDecoration: 'none' }}>
               <img
                 src="/logo.jpg"
-                alt="TeddyandTales Logo"
+                alt="Teddy and Tales Logo"
                 style={{
                   width: '36px',
                   height: '36px',
@@ -931,7 +931,7 @@ export default function AdminPage() {
                   border: '2px solid rgba(255, 255, 255, 0.3)',
                 }}
               />
-              <span>TeddyandTales</span>
+              <span>Teddy and Tales</span>
             </Link>
             <span className="admin-badge">Admin</span>
                 </div>

@@ -86,7 +86,7 @@ export default function AuthModal({ isOpen, onClose, onLoginSuccess, showToast }
           localStorage.setItem('teddy_buyer_token', res.token);
           localStorage.setItem('teddy_buyer_user', JSON.stringify(res.user));
           onLoginSuccess(res.user, res.token);
-          showToast(`🎉 Account created! Welcome to TeddyandTales, ${res.user.firstName}!`, 'success');
+          showToast(`🎉 Account created! Welcome to Teddy and Tales, ${res.user.firstName}!`, 'success');
           onClose();
         } else {
           showToast('🎉 Account registered successfully! You can now log in.', 'success');

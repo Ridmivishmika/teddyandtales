@@ -25,8 +25,8 @@ export default function Navbar({
       <div className="container">
         <div className="navbar">
             <Link href="/" className="brand">
-              <img src="/logo.jpg" alt="TeddyandTales Logo" className="brand-logo-img" />
-              <span>TeddyandTales</span>
+              <img src="/logo.jpg" alt="Teddy and Tales Logo" className="brand-logo-img" />
+              <span>Teddy and Tales</span>
             </Link>
 
             <div className="search-bar-wrap">

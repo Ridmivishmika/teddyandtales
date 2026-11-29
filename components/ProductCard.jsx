@@ -76,7 +76,7 @@ export default function ProductCard({ product, onSelect, onAddToCart }) {
 
       <div className="card-content">
         <div className="card-cat">
-          {product.brand || (product.isBestSeller ? '⭐ Bestseller' : 'TeddyandTales')}
+          {product.brand || (product.isBestSeller ? '⭐ Bestseller' : 'Teddy and Tales')}
         </div>
         <h3 className="card-title">{product.name}</h3>
         <p className="card-desc">

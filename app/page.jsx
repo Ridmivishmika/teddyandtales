@@ -99,7 +99,7 @@ export default function StorefrontPage() {
       }
     } catch (err) {
       if (!isBackground) {
-        setError(err.message || 'Unable to connect to TeddyandTales backend API.');
+        setError(err.message || 'Unable to connect to Teddy and Tales backend API.');
       }
     } finally {
       if (!isBackground) {
@@ -405,7 +405,7 @@ export default function StorefrontPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '1.4rem', fontWeight: '800', color: 'var(--primary)', marginBottom: '12px' }}>
               <img
                 src="/logo.jpg"
-                alt="TeddyandTales Logo"
+                alt="Teddy and Tales Logo"
                 style={{
                   width: '42px',
                   height: '42px',
@@ -415,7 +415,7 @@ export default function StorefrontPage() {
                   boxShadow: '0 3px 10px rgba(255, 101, 132, 0.15)'
                 }}
               />
-              <span>TeddyandTales</span>
+              <span>Teddy and Tales</span>
             </div>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: '1.6' }}>
               A delightful haven for children&apos;s plushies, gentle bedtime tales, and cute school stationery designed to spark joy.
@@ -457,7 +457,7 @@ export default function StorefrontPage() {
         </div>
 
         <div className="container" style={{ textAlign: 'center', borderTop: '1px solid var(--border-light)', paddingTop: '20px', fontSize: '0.82rem', color: 'var(--text-light)' }}>
-          © {new Date().getFullYear()} TeddyandTales — Handcrafted with warmth for children and story lovers.
+          © {new Date().getFullYear()} Teddy and Tales — Handcrafted with warmth for children and story lovers.
         </div>
       </footer>
 

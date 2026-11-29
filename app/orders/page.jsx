@@ -885,7 +885,7 @@ export default function BuyerOrdersPage() {
           color: '#94a3b8',
         }}
       >
-        © {new Date().getFullYear()} TeddyandTales — Handcrafted with warmth for children and story lovers.
+        © {new Date().getFullYear()} Teddy and Tales — Handcrafted with warmth for children and story lovers.
       </footer>
 
       {/* Cart Drawer */}
