@@ -1,0 +1,35 @@
+import { NextResponse } from 'next/server';
+import connectDB from '@/lib/mongodb';
+import Order from '@/models/Order';
+import { getUserFromRequest } from '@/lib/auth';
+
+export async function PUT(request, { params }) {
+  try {
+    const authUser = getUserFromRequest(request);
+    if (!authUser || authUser.role !== 'Admin') {
+      return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
+    }
+
+    await connectDB();
+    const body = await request.json();
+    const { trackingNumber, shippingCarrier, trackingUrl, orderStatus } = body;
+
+    const updateData = {};
+    if (trackingNumber !== undefined) updateData.trackingNumber = trackingNumber;
+    if (shippingCarrier !== undefined) updateData.shippingCarrier = shippingCarrier;
+    if (trackingUrl !== undefined) updateData.trackingUrl = trackingUrl;
+    if (orderStatus) updateData.orderStatus = orderStatus;
+
+    const updated = await Order.findByIdAndUpdate(params.id, updateData, { new: true }).lean();
+    if (!updated) {
+      return NextResponse.json({ message: 'Order not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      ...updated,
+      id: updated._id.toString(),
+    });
+  } catch (error) {
+    return NextResponse.json({ message: error.message }, { status: 500 });
+  }
+}
