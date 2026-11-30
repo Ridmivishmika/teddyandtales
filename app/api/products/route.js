@@ -133,6 +133,18 @@ export async function POST(request) {
       badge,
       tags,
       variants,
+      shippingMethod,
+      shippingOptions,
+      shippingCost,
+      isFreeShipping,
+      estimatedDeliveryTime,
+      handlingTime,
+      returnPolicy,
+      hasOffer,
+      offerType,
+      offerName,
+      offerDiscountPercent,
+      offerMinQuantity,
     } = body;
 
     const prodTitle = (title || name || '').trim();
@@ -182,6 +194,18 @@ export async function POST(request) {
       badge: badge || '',
       tags: Array.isArray(tags) ? tags : [],
       variants: Array.isArray(variants) ? variants : [],
+      shippingMethod: shippingMethod || '',
+      shippingOptions: shippingOptions || '',
+      shippingCost: shippingCost !== undefined ? parseFloat(shippingCost) || 0 : 0,
+      isFreeShipping: Boolean(isFreeShipping),
+      estimatedDeliveryTime: estimatedDeliveryTime || '',
+      handlingTime: handlingTime || '1 Business Day',
+      returnPolicy: returnPolicy || '',
+      hasOffer: Boolean(hasOffer),
+      offerType: offerType || null,
+      offerName: offerName || null,
+      offerDiscountPercent: offerDiscountPercent !== undefined ? parseFloat(offerDiscountPercent) || 0 : 0,
+      offerMinQuantity: offerMinQuantity !== undefined ? parseInt(offerMinQuantity, 10) || 1 : 1,
     });
 
     const doc = product.toJSON();

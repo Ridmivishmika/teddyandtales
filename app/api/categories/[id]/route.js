@@ -5,8 +5,9 @@ import { getUserFromRequest } from '@/lib/auth';
 
 export async function GET(request, { params }) {
   try {
+    const { id } = await params;
     await connectDB();
-    const category = await Category.findById(params.id);
+    const category = await Category.findById(id);
     if (!category) {
       return NextResponse.json({ message: 'Category not found' }, { status: 404 });
     }
@@ -18,6 +19,7 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
   try {
+    const { id } = await params;
     const authUser = getUserFromRequest(request);
     if (!authUser || authUser.role !== 'Admin') {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
@@ -28,7 +30,7 @@ export async function PUT(request, { params }) {
     const { name, description, imageUrl, isActive } = body;
 
     const updated = await Category.findByIdAndUpdate(
-      params.id,
+      id,
       {
         ...(name && { name: name.trim() }),
         ...(description !== undefined && { description }),
@@ -50,13 +52,14 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
+    const { id } = await params;
     const authUser = getUserFromRequest(request);
     if (!authUser || authUser.role !== 'Admin') {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
     await connectDB();
-    const deleted = await Category.findByIdAndDelete(params.id);
+    const deleted = await Category.findByIdAndDelete(id);
     if (!deleted) {
       return NextResponse.json({ message: 'Category not found' }, { status: 404 });
     }

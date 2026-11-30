@@ -797,6 +797,10 @@ button {
   border-bottom-right-radius: var(--radius-sm);
 }
 
+.admin-mobile-cards {
+  display: none;
+}
+
 /* Toast Notifications */
 .toast-container {
   position: fixed;
@@ -1008,6 +1012,28 @@ button {
     grid-template-columns: 1fr !important;
     gap: 10px !important;
     padding: 12px !important;
+  }
+
+  .admin-desktop-table {
+    display: none !important;
+  }
+
+  .admin-mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .admin-mobile-card {
+    background: #ffffff;
+    border: 1.5px solid var(--border-light);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
   /* Orders Mobile */

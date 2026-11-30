@@ -93,7 +93,7 @@ export default function AdminPage() {
 
   // Admin Login State
   const [loginEmail, setLoginEmail] = useState('admin@teddyandtales.com');
-  const [loginPassword, setLoginPassword] = useState('Admin123!');
+  const [loginPassword, setLoginPassword] = useState('admin123');
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState('');
 
@@ -188,7 +188,7 @@ export default function AdminPage() {
           if (Array.isArray(parsedCustom)) {
             setCustomShippingMethods(parsedCustom);
           }
-        } catch (err) {}
+        } catch (err) { }
       }
     } catch (e) {
       // LocalStorage error fallback
@@ -703,7 +703,7 @@ export default function AdminPage() {
                   boxShadow: '0 8px 24px rgba(56, 189, 248, 0.25)',
                 }}
               />
-                  </div>
+            </div>
             <h1 style={{ fontSize: '1.75rem', color: '#ffffff', marginBottom: '6px' }}>
               Store Admin Portal
             </h1>
@@ -738,108 +738,108 @@ export default function AdminPage() {
             )}
 
             {/* CREDENTIALS HELPER CARD */}
-              <div
-                style={{
-                  background: 'rgba(56, 189, 248, 0.1)',
-                  border: '1px solid rgba(56, 189, 248, 0.3)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '16px',
-                  marginBottom: '22px',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#38bdf8', fontWeight: '700', fontSize: '0.9rem' }}>
-                    <KeyRound size={16} />
-                    <span>Default Admin Credentials</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLoginEmail('admin@teddyandtales.com');
-                      setLoginPassword('admin123');
-                    }}
-                    style={{
-                      background: '#38bdf8',
-                      color: '#0f172a',
-                      border: 'none',
-                      borderRadius: '6px',
-                      padding: '4px 10px',
-                      fontSize: '0.75rem',
-                      fontWeight: '700',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                    }}
-                  >
-                    <span>⚡ Auto-Fill</span>
-                  </button>
+            <div
+              style={{
+                background: 'rgba(56, 189, 248, 0.1)',
+                border: '1px solid rgba(56, 189, 248, 0.3)',
+                borderRadius: 'var(--radius-md)',
+                padding: '16px',
+                marginBottom: '22px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#38bdf8', fontWeight: '700', fontSize: '0.9rem' }}>
+                  <KeyRound size={16} />
+                  <span>Default Admin Credentials</span>
                 </div>
-
-                <div style={{ fontSize: '0.84rem', color: '#cbd5e1', lineHeight: '1.7' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ color: '#94a3b8' }}>Email:</span>
-                    <code style={{ color: '#ffffff', background: '#0f172a', padding: '2px 8px', borderRadius: '4px', fontWeight: '700' }}>
-                      admin@teddyandtales.com
-                    </code>
-                  </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>
-                    <span style={{ color: '#94a3b8' }}>Password:</span>
-                    <code style={{ color: '#ffffff', background: '#0f172a', padding: '2px 8px', borderRadius: '4px', fontWeight: '700' }}>
-                      admin123
-                    </code>
-                  </div>
-                </div>
-              </div>
-
-              <form onSubmit={handleAdminLogin}>
-                <div className="form-group">
-                  <label className="form-label" style={{ color: '#cbd5e1' }}>
-                    Administrator Email
-                  </label>
-                  <input
-                    type="email"
-                    className="form-input"
-                    style={{ background: '#0f172a', borderColor: '#334155', color: '#ffffff' }}
-                    required
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label" style={{ color: '#cbd5e1' }}>
-                    Password
-                  </label>
-                  <input
-                    type="password"
-                    className="form-input"
-                    style={{ background: '#0f172a', borderColor: '#334155', color: '#ffffff' }}
-                    required
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                  />
-                </div>
-
                 <button
-                  type="submit"
-                  className="btn-pill"
+                  type="button"
+                  onClick={() => {
+                    setLoginEmail('admin@teddyandtales.com');
+                    setLoginPassword('admin123');
+                  }}
                   style={{
-                    width: '100%',
-                    justifyContent: 'center',
-                    padding: '14px',
                     background: '#38bdf8',
                     color: '#0f172a',
+                    border: 'none',
+                    borderRadius: '6px',
+                    padding: '4px 10px',
+                    fontSize: '0.75rem',
                     fontWeight: '700',
-                    fontSize: '1rem',
-                    marginTop: '10px',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
                   }}
-                  disabled={loginLoading}
                 >
-                  {loginLoading ? 'Authenticating Admin...' : 'Sign In as Store Admin 🛡️'}
+                  <span>⚡ Auto-Fill</span>
                 </button>
-              </form>
-            </>
+              </div>
+
+              <div style={{ fontSize: '0.84rem', color: '#cbd5e1', lineHeight: '1.7' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ color: '#94a3b8' }}>Email:</span>
+                  <code style={{ color: '#ffffff', background: '#0f172a', padding: '2px 8px', borderRadius: '4px', fontWeight: '700' }}>
+                    admin@teddyandtales.com
+                  </code>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>
+                  <span style={{ color: '#94a3b8' }}>Password:</span>
+                  <code style={{ color: '#ffffff', background: '#0f172a', padding: '2px 8px', borderRadius: '4px', fontWeight: '700' }}>
+                    admin123
+                  </code>
+                </div>
+              </div>
+            </div>
+
+            <form onSubmit={handleAdminLogin}>
+              <div className="form-group">
+                <label className="form-label" style={{ color: '#cbd5e1' }}>
+                  Administrator Email
+                </label>
+                <input
+                  type="email"
+                  className="form-input"
+                  style={{ background: '#0f172a', borderColor: '#334155', color: '#ffffff' }}
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="form-group">
+                <label className="form-label" style={{ color: '#cbd5e1' }}>
+                  Password
+                </label>
+                <input
+                  type="password"
+                  className="form-input"
+                  style={{ background: '#0f172a', borderColor: '#334155', color: '#ffffff' }}
+                  required
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="btn-pill"
+                style={{
+                  width: '100%',
+                  justifyContent: 'center',
+                  padding: '14px',
+                  background: '#38bdf8',
+                  color: '#0f172a',
+                  fontWeight: '700',
+                  fontSize: '1rem',
+                  marginTop: '10px',
+                }}
+                disabled={loginLoading}
+              >
+                {loginLoading ? 'Authenticating Admin...' : 'Sign In as Store Admin 🛡️'}
+              </button>
+            </form>
+          </>
 
           <div
             style={{
@@ -858,9 +858,9 @@ export default function AdminPage() {
               <span>Return to Storefront</span>
               <ExternalLink size={14} />
             </Link>
-                </div>
-              </div>
-            </div>
+          </div>
+        </div>
+      </div>
     );
   }
 
@@ -934,7 +934,7 @@ export default function AdminPage() {
               <span>Teddy and Tales</span>
             </Link>
             <span className="admin-badge">Admin</span>
-                </div>
+          </div>
 
           {/* Navigation Items in Navbar */}
           <div className="admin-nav-tabs" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -1187,8 +1187,8 @@ export default function AdminPage() {
                 </div>
               )}
             </div>
-                </div>
-              </div>
+          </div>
+        </div>
       </header>
 
       {/* Action Notification Banner */}
@@ -1204,7 +1204,7 @@ export default function AdminPage() {
           }}
         >
           {actionMessage.text}
-              </div>
+        </div>
       )}
 
       {/* Admin Content */}
@@ -1216,19 +1216,19 @@ export default function AdminPage() {
               {activeTab === 'overview'
                 ? 'Store Analytics & Overview'
                 : activeTab === 'products'
-                ? 'Product Inventory'
-                : activeTab === 'categories'
-                ? 'Store Categories'
-                : 'Customer Orders & Fulfillment'}
+                  ? 'Product Inventory'
+                  : activeTab === 'categories'
+                    ? 'Store Categories'
+                    : 'Customer Orders & Fulfillment'}
             </h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: '#64748b' }}>
               {activeTab === 'overview'
                 ? 'Real-time store performance, revenue, pending fulfillments, and catalog health'
                 : activeTab === 'products'
-                ? `Managing ${products.length} catalog items across categories`
-                : activeTab === 'categories'
-                ? `Managing ${categories.length} categories organizing your store catalog`
-                : `Managing ${orders.length} total customer orders and fulfillment`}
+                  ? `Managing ${products.length} catalog items across categories`
+                  : activeTab === 'categories'
+                    ? `Managing ${categories.length} categories organizing your store catalog`
+                    : `Managing ${orders.length} total customer orders and fulfillment`}
             </p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -1682,8 +1682,8 @@ export default function AdminPage() {
                       }}
                     >
                       <option value="all">All Categories ({products.length})</option>
-                      {categories.map((c) => (
-                        <option key={c.id} value={c.name}>
+                      {categories.map((c, idx) => (
+                        <option key={c.id || c._id || c.name || idx} value={c.name}>
                           {c.name}
                         </option>
                       ))}
@@ -1714,7 +1714,8 @@ export default function AdminPage() {
                     </button>
                   </div>
                 ) : (
-                  <div style={{ overflowX: 'auto' }}>
+                  <>
+                  <div className="admin-desktop-table" style={{ overflowX: 'auto' }}>
                     <table className="admin-table">
                       <thead>
                         <tr>
@@ -1727,140 +1728,243 @@ export default function AdminPage() {
                       </thead>
                       <tbody>
                         {filteredProducts.map((p) => (
-                      <tr key={p.id}>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                            <div
-                              style={{
-                                width: '48px',
-                                height: '48px',
-                                borderRadius: 'var(--radius-sm)',
-                                background: '#f8fafc',
-                                overflow: 'hidden',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                flexShrink: 0,
-                              }}
-                            >
-                              {p.imageUrl ? (
-                                <img
-                                  src={p.imageUrl}
-                                  alt={p.name}
-                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                />
-                              ) : (
-                                <span>🧸</span>
-                              )}
-                                  </div>
-                            <div>
-                              <div style={{ fontWeight: '700', color: 'var(--text-dark)' }}>{p.name}</div>
-                              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>ID: {p.id.slice(0, 8)}...</div>
-                              <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '2px' }}>
-                                ⏱️ Handling: <strong>{p.handlingTime || '1 Business Day'}</strong>
-                                    </div>
-                              {(() => {
-                                const methods = parseProductShippingMethods(p.shippingOptions, p.shippingMethod);
-                                return (
-                                  <div style={{ fontSize: '0.72rem', color: '#0369a1', marginTop: '2px' }}>
-                                    🚚 {methods.length} Shipping Option{methods.length === 1 ? '' : 's'} Active
-                                        </div>
-                                );
-                              })()}
-                              {p.hasOffer && (
-                                <div style={{ marginTop: '4px' }}>
-                                  <span style={{
-                                    display: 'inline-flex',
+                          <tr key={p.id}>
+                            <td>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                <div
+                                  style={{
+                                    width: '48px',
+                                    height: '48px',
+                                    borderRadius: 'var(--radius-sm)',
+                                    background: '#f8fafc',
+                                    overflow: 'hidden',
+                                    display: 'flex',
                                     alignItems: 'center',
-                                    gap: '4px',
-                                    background: '#fef3c7',
-                                    color: '#b45309',
-                                    border: '1px solid #fde68a',
-                                    borderRadius: '6px',
-                                    padding: '2px 8px',
-                                    fontSize: '0.74rem',
-                                    fontWeight: '700',
-                                  }}>
-                                    🎁 {p.offerType === 'SINGLE'
-                                      ? `${p.offerName || 'Special'}: ${p.offerDiscountPercent}% OFF`
-                                      : `Buy ${p.offerMinQuantity || 2} Get ${p.offerDiscountPercent}% OFF`}
-                                  </span>
-                                      </div>
-                              )}
-                                  </div>
+                                    justifyContent: 'center',
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  {p.imageUrl ? (
+                                    <img
+                                      src={p.imageUrl}
+                                      alt={p.name}
+                                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                  ) : (
+                                    <span>🧸</span>
+                                  )}
                                 </div>
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                            {(p.categoryName || 'General').split(',').map((catName, idx) => (
+                                <div>
+                                  <div style={{ fontWeight: '700', color: 'var(--text-dark)' }}>{p.name}</div>
+                                  <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>ID: {p.id.slice(0, 8)}...</div>
+                                  <div style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '2px' }}>
+                                    ⏱️ Handling: <strong>{p.handlingTime || '1 Business Day'}</strong>
+                                  </div>
+                                  {(() => {
+                                    const methods = parseProductShippingMethods(p.shippingOptions, p.shippingMethod);
+                                    return (
+                                      <div style={{ fontSize: '0.72rem', color: '#0369a1', marginTop: '2px' }}>
+                                        🚚 {methods.length} Shipping Option{methods.length === 1 ? '' : 's'} Active
+                                      </div>
+                                    );
+                                  })()}
+                                  {p.hasOffer && (
+                                    <div style={{ marginTop: '4px' }}>
+                                      <span style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '4px',
+                                        background: '#fef3c7',
+                                        color: '#b45309',
+                                        border: '1px solid #fde68a',
+                                        borderRadius: '6px',
+                                        padding: '2px 8px',
+                                        fontSize: '0.74rem',
+                                        fontWeight: '700',
+                                      }}>
+                                        🎁 {p.offerType === 'SINGLE'
+                                          ? `${p.offerName || 'Special'}: ${p.offerDiscountPercent}% OFF`
+                                          : `Buy ${p.offerMinQuantity || 2} Get ${p.offerDiscountPercent}% OFF`}
+                                      </span>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                                {(p.categoryName || 'General').split(',').map((catName, idx) => (
+                                  <span
+                                    key={idx}
+                                    style={{
+                                      background: '#f1f5f9',
+                                      color: '#334155',
+                                      padding: '3px 8px',
+                                      borderRadius: 'var(--radius-full)',
+                                      fontSize: '0.78rem',
+                                      fontWeight: '600',
+                                    }}
+                                  >
+                                    {catName.trim()}
+                                  </span>
+                                ))}
+                              </div>
+                            </td>
+                            <td>
+                              <strong style={{ color: 'var(--primary)' }}>${Number(p.price).toFixed(2)}</strong>
+                            </td>
+                            <td>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <span style={{ fontWeight: '700', fontSize: '0.9rem' }}>{p.stockQuantity}</span>
+                                <span style={{ fontSize: '0.78rem', color: p.stockQuantity <= 5 ? '#e53e3e' : '#10b981' }}>
+                                  ({p.stockQuantity <= 0 ? 'Out' : p.stockQuantity <= 5 ? 'Low' : 'OK'})
+                                </span>
+                              </div>
+                            </td>
+                            <td>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <button
+                                  type="button"
+                                  className="btn-pill"
+                                  style={{ background: '#ecfdf5', color: '#059669', padding: '6px 12px', fontSize: '0.8rem' }}
+                                  onClick={() => handleQuickRestock(p)}
+                                  title="Restock 15 units immediately"
+                                >
+                                  +15 Restock
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn-pill"
+                                  style={{ background: '#f1f5f9', color: '#334155', padding: '6px 12px', fontSize: '0.8rem' }}
+                                  onClick={() => handleOpenProductModal(p)}
+                                  title="Edit Details"
+                                >
+                                  <Edit2 size={14} />
+                                  <span>Edit</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="btn-pill"
+                                  style={{ background: '#fef2f2', color: '#ef4444', padding: '6px 12px', fontSize: '0.8rem' }}
+                                  onClick={() => handleDeleteProduct(p)}
+                                  title="Delete Product"
+                                >
+                                  <Trash2 size={14} />
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Mobile Card View: Products */}
+                  <div className="admin-mobile-cards">
+                    {filteredProducts.map((p) => (
+                      <div key={p.id} className="admin-mobile-card">
+                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                          <div
+                            style={{
+                              width: '56px',
+                              height: '56px',
+                              borderRadius: '10px',
+                              background: '#f8fafc',
+                              overflow: 'hidden',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                              border: '1px solid var(--border-light)',
+                            }}
+                          >
+                            {p.imageUrl ? (
+                              <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            ) : (
+                              <span>🧸</span>
+                            )}
+                          </div>
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ fontWeight: '800', color: 'var(--text-dark)', fontSize: '0.98rem', lineHeight: '1.3' }}>
+                              {p.name}
+                            </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px', flexWrap: 'wrap' }}>
+                              <strong style={{ color: 'var(--primary)', fontSize: '1.05rem' }}>${Number(p.price).toFixed(2)}</strong>
                               <span
-                                key={idx}
                                 style={{
-                                  background: '#f1f5f9',
-                                  color: '#334155',
-                                  padding: '3px 8px',
+                                  fontSize: '0.76rem',
+                                  fontWeight: '700',
+                                  padding: '2px 8px',
                                   borderRadius: 'var(--radius-full)',
-                                  fontSize: '0.78rem',
-                                  fontWeight: '600',
+                                  background: p.stockQuantity <= 5 ? '#fef2f2' : '#ecfdf5',
+                                  color: p.stockQuantity <= 5 ? '#e53e3e' : '#059669',
                                 }}
                               >
-                                {catName.trim()}
+                                Stock: {p.stockQuantity} ({p.stockQuantity <= 0 ? 'Out' : p.stockQuantity <= 5 ? 'Low' : 'OK'})
                               </span>
-                            ))}
+                            </div>
                           </div>
-                        </td>
-                        <td>
-                          <strong style={{ color: 'var(--primary)' }}>${Number(p.price).toFixed(2)}</strong>
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <span style={{ fontWeight: '700', fontSize: '0.9rem' }}>{p.stockQuantity}</span>
-                            <span style={{ fontSize: '0.78rem', color: p.stockQuantity <= 5 ? '#e53e3e' : '#10b981' }}>
-                              ({p.stockQuantity <= 0 ? 'Out' : p.stockQuantity <= 5 ? 'Low' : 'OK'})
+                        </div>
+
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {(p.categoryName || 'General').split(',').map((catName, idx) => (
+                            <span
+                              key={idx}
+                              style={{
+                                background: '#f1f5f9',
+                                color: '#334155',
+                                padding: '3px 9px',
+                                borderRadius: 'var(--radius-full)',
+                                fontSize: '0.75rem',
+                                fontWeight: '600',
+                              }}
+                            >
+                              {catName.trim()}
                             </span>
-                                </div>
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <button
-                              type="button"
-                              className="btn-pill"
-                              style={{ background: '#ecfdf5', color: '#059669', padding: '6px 12px', fontSize: '0.8rem' }}
-                              onClick={() => handleQuickRestock(p)}
-                              title="Restock 15 units immediately"
-                            >
-                              +15 Restock
-                            </button>
-                            <button
-                              type="button"
-                              className="btn-pill"
-                              style={{ background: '#f1f5f9', color: '#334155', padding: '6px 12px', fontSize: '0.8rem' }}
-                              onClick={() => handleOpenProductModal(p)}
-                              title="Edit Details"
-                            >
-                              <Edit2 size={14} />
-                              <span>Edit</span>
-                            </button>
-                            <button
-                              type="button"
-                              className="btn-pill"
-                              style={{ background: '#fef2f2', color: '#ef4444', padding: '6px 12px', fontSize: '0.8rem' }}
-                              onClick={() => handleDeleteProduct(p)}
-                              title="Delete Product"
-                            >
-                              <Trash2 size={14} />
-                            </button>
-                                </div>
-                        </td>
-                      </tr>
+                          ))}
+                          {p.hasOffer && (
+                            <span style={{ background: '#fef3c7', color: '#b45309', padding: '3px 9px', borderRadius: 'var(--radius-full)', fontSize: '0.74rem', fontWeight: '700' }}>
+                              🎁 {p.offerType === 'SINGLE' ? `${p.offerDiscountPercent}% OFF` : `Buy ${p.offerMinQuantity || 2} Get ${p.offerDiscountPercent}% OFF`}
+                            </span>
+                          )}
+                        </div>
+
+                        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingTop: '8px', borderTop: '1px solid var(--border-light)' }}>
+                          <button
+                            type="button"
+                            className="btn-pill"
+                            style={{ flex: 1, justifyContent: 'center', background: '#ecfdf5', color: '#059669', padding: '8px 10px', fontSize: '0.8rem' }}
+                            onClick={() => handleQuickRestock(p)}
+                          >
+                            +15 Restock
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-pill"
+                            style={{ flex: 1, justifyContent: 'center', background: '#f1f5f9', color: '#334155', padding: '8px 10px', fontSize: '0.8rem' }}
+                            onClick={() => handleOpenProductModal(p)}
+                          >
+                            <Edit2 size={14} />
+                            <span>Edit</span>
+                          </button>
+                          <button
+                            type="button"
+                            className="btn-pill"
+                            style={{ background: '#fef2f2', color: '#ef4444', padding: '8px 12px', fontSize: '0.8rem' }}
+                            onClick={() => handleDeleteProduct(p)}
+                            aria-label="Delete Product"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
+                  </div>
+                  </>
+                )}
               </div>
             )}
           </div>
-        )}
-      </div>
         )}
 
         {/* TAB: STORE CATEGORIES TABLE */}
@@ -1885,7 +1989,7 @@ export default function AdminPage() {
                   <Plus size={16} />
                   <span>Add First Category</span>
                 </button>
-                    </div>
+              </div>
             ) : (
               <div>
                 {/* Category Search & Management Toolbar */}
@@ -1982,7 +2086,8 @@ export default function AdminPage() {
                     </button>
                   </div>
                 ) : (
-                  <div style={{ overflowX: 'auto' }}>
+                  <>
+                  <div className="admin-desktop-table" style={{ overflowX: 'auto' }}>
                     <table className="admin-table">
                       <thead>
                         <tr>
@@ -2139,6 +2244,96 @@ export default function AdminPage() {
                       </tbody>
                     </table>
                   </div>
+
+                  {/* Mobile Card View: Categories */}
+                  <div className="admin-mobile-cards">
+                    {filteredCategories.map((cat) => {
+                      const linkedProducts = products.filter((p) => {
+                        const pCats = (p.categoryName || '').toLowerCase().split(',').map((s) => s.trim());
+                        return pCats.includes((cat.name || '').toLowerCase()) || (p.categoryId && cat.id && String(p.categoryId) === String(cat.id));
+                      });
+                      const count = cat.productCount !== undefined && cat.productCount !== null ? cat.productCount : linkedProducts.length;
+                      return (
+                        <div key={cat.id || cat.name} className="admin-mobile-card">
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                              <div
+                                style={{
+                                  width: '40px',
+                                  height: '40px',
+                                  borderRadius: '10px',
+                                  background: '#f5f3ff',
+                                  border: '1px solid #ddd6fe',
+                                  color: '#7c3aed',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                <Tags size={18} />
+                              </div>
+                              <div style={{ minWidth: 0 }}>
+                                <div style={{ fontWeight: '800', color: '#0f172a', fontSize: '0.96rem' }}>{cat.name}</div>
+                                <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                                  📦 {count} {count === 1 ? 'Product' : 'Products'}
+                                </div>
+                              </div>
+                            </div>
+                            <span
+                              style={{
+                                padding: '3px 9px',
+                                borderRadius: 'var(--radius-full)',
+                                fontSize: '0.74rem',
+                                fontWeight: '700',
+                                background: count > 0 ? '#dcfce7' : '#fef3c7',
+                                color: count > 0 ? '#15803d' : '#b45309',
+                                flexShrink: 0,
+                              }}
+                            >
+                              {count > 0 ? 'Active' : 'Empty'}
+                            </span>
+                          </div>
+
+                          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingTop: '8px', borderTop: '1px solid var(--border-light)' }}>
+                            {count > 0 && (
+                              <button
+                                type="button"
+                                className="btn-pill"
+                                onClick={() => {
+                                  setProductCategoryFilter(cat.name);
+                                  setActiveTab('products');
+                                }}
+                                style={{ flex: 1, justifyContent: 'center', background: '#f1f5f9', color: '#334155', padding: '7px 10px', fontSize: '0.78rem' }}
+                              >
+                                <Filter size={13} />
+                                <span>Items</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              className="btn-pill"
+                              onClick={() => handleOpenEditCategory(cat)}
+                              style={{ flex: 1, justifyContent: 'center', background: '#f0f9ff', color: '#0284c7', padding: '7px 10px', fontSize: '0.78rem' }}
+                            >
+                              <Edit2 size={13} />
+                              <span>Edit</span>
+                            </button>
+                            <button
+                              type="button"
+                              className="btn-pill"
+                              onClick={() => handleDeleteCategory(cat)}
+                              style={{ background: '#fef2f2', color: '#ef4444', padding: '7px 12px', fontSize: '0.78rem' }}
+                              aria-label="Delete Category"
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  </>
                 )}
               </div>
             )}
@@ -2277,7 +2472,8 @@ export default function AdminPage() {
                     </button>
                   </div>
                 ) : (
-                  <div style={{ overflowX: 'auto' }}>
+                  <>
+                  <div className="admin-desktop-table" style={{ overflowX: 'auto' }}>
                     <table className="admin-table">
                       <thead>
                         <tr>
@@ -2293,196 +2489,296 @@ export default function AdminPage() {
                       </thead>
                       <tbody>
                         {filteredOrders.map((o) => (
-                      <tr key={o.id}>
-                        <td>
-                          <div style={{ fontWeight: '800', fontSize: '0.88rem', fontFamily: 'monospace' }}>
-                            #{o.id.slice(0, 8).toUpperCase()}
+                          <tr key={o.id}>
+                            <td>
+                              <div style={{ fontWeight: '800', fontSize: '0.88rem', fontFamily: 'monospace' }}>
+                                #{o.id.slice(0, 8).toUpperCase()}
+                              </div>
+                              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                                {new Date(o.createdAt).toLocaleDateString()}
+                              </div>
+                            </td>
+                            <td>
+                              <div style={{ fontWeight: '700' }}>{o.customerName}</div>
+                              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{o.customerEmail}</div>
+                            </td>
+                            <td>
+                              <div style={{ maxWidth: '200px', fontSize: '0.82rem', color: 'var(--text-dark)', lineHeight: '1.3' }}>
+                                {o.shippingAddress}
+                              </div>
+                            </td>
+                            <td>
+                              <div style={{ fontSize: '0.78rem', color: '#475569', maxWidth: '170px', lineHeight: '1.3' }}>
+                                {o.shippingMethod || 'Standard USA Shipping'}
+                              </div>
+                            </td>
+                            <td>
+                              <strong style={{ color: 'var(--primary)', fontSize: '0.95rem' }}>
+                                ${Number(o.totalAmount).toFixed(2)}
+                              </strong>
+                            </td>
+                            <td>
+                              <span
+                                style={{
+                                  background:
+                                    o.orderStatus === 'Delivered'
+                                      ? '#dcfce7'
+                                      : o.orderStatus === 'Shipped'
+                                        ? '#dbeafe'
+                                        : o.orderStatus === 'Processing'
+                                          ? '#fef3c7'
+                                          : '#f1f5f9',
+                                  color:
+                                    o.orderStatus === 'Delivered'
+                                      ? '#15803d'
+                                      : o.orderStatus === 'Shipped'
+                                        ? '#1d4ed8'
+                                        : o.orderStatus === 'Processing'
+                                          ? '#b45309'
+                                          : '#475569',
+                                  padding: '4px 10px',
+                                  borderRadius: 'var(--radius-full)',
+                                  fontSize: '0.8rem',
+                                  fontWeight: '700',
+                                  display: 'inline-block',
+                                }}
+                              >
+                                {o.orderStatus}
+                              </span>
+                            </td>
+                            {/* Tracking Information Column */}
+                            <td>
+                              {o.trackingNumber ? (
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <span
+                                      style={{
+                                        background: '#eff6ff',
+                                        color: '#2563eb',
+                                        fontSize: '0.72rem',
+                                        fontWeight: '800',
+                                        padding: '2px 6px',
+                                        borderRadius: '4px',
+                                      }}
+                                    >
+                                      {o.shippingCarrier || 'USPS'}
+                                    </span>
+                                    <span style={{ fontFamily: 'monospace', fontWeight: '700', fontSize: '0.82rem', color: '#1e293b' }}>
+                                      {o.trackingNumber}
+                                    </span>
+                                  </div>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                    {o.trackingUrl && (
+                                      <a
+                                        href={o.trackingUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        style={{
+                                          fontSize: '0.74rem',
+                                          color: 'var(--primary)',
+                                          textDecoration: 'underline',
+                                          display: 'inline-flex',
+                                          alignItems: 'center',
+                                          gap: '3px',
+                                          fontWeight: '600',
+                                        }}
+                                      >
+                                        Track on Carrier <ExternalLink size={11} />
+                                      </a>
+                                    )}
+                                    <button
+                                      type="button"
+                                      onClick={() => openTrackingModal(o, o.orderStatus)}
+                                      style={{
+                                        background: 'none',
+                                        border: 'none',
+                                        padding: '0',
+                                        color: '#64748b',
+                                        fontSize: '0.74rem',
+                                        cursor: 'pointer',
+                                        textDecoration: 'underline',
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '2px',
+                                      }}
+                                      title="Edit tracking number"
+                                    >
+                                      <Edit2 size={11} /> Edit
+                                    </button>
+                                  </div>
                                 </div>
-                          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                            {new Date(o.createdAt).toLocaleDateString()}
-                                </div>
-                        </td>
-                        <td>
-                          <div style={{ fontWeight: '700' }}>{o.customerName}</div>
-                          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{o.customerEmail}</div>
-                        </td>
-                        <td>
-                          <div style={{ maxWidth: '200px', fontSize: '0.82rem', color: 'var(--text-dark)', lineHeight: '1.3' }}>
-                            {o.shippingAddress}
-                                </div>
-                        </td>
-                        <td>
-                          <div style={{ fontSize: '0.78rem', color: '#475569', maxWidth: '170px', lineHeight: '1.3' }}>
-                            {o.shippingMethod || 'Standard USA Shipping'}
-                                </div>
-                        </td>
-                        <td>
-                          <strong style={{ color: 'var(--primary)', fontSize: '0.95rem' }}>
-                            ${Number(o.totalAmount).toFixed(2)}
-                          </strong>
-                        </td>
-                        <td>
-                          <span
-                            style={{
-                              background:
-                                o.orderStatus === 'Delivered'
-                                  ? '#dcfce7'
-                                  : o.orderStatus === 'Shipped'
-                                  ? '#dbeafe'
-                                  : o.orderStatus === 'Processing'
-                                  ? '#fef3c7'
-                                  : '#f1f5f9',
-                              color:
-                                o.orderStatus === 'Delivered'
-                                  ? '#15803d'
-                                  : o.orderStatus === 'Shipped'
-                                  ? '#1d4ed8'
-                                  : o.orderStatus === 'Processing'
-                                  ? '#b45309'
-                                  : '#475569',
-                              padding: '4px 10px',
-                              borderRadius: 'var(--radius-full)',
-                              fontSize: '0.8rem',
-                              fontWeight: '700',
-                              display: 'inline-block',
-                            }}
-                          >
-                            {o.orderStatus}
-                          </span>
-                        </td>
-                        {/* Tracking Information Column */}
-                        <td>
-                          {o.trackingNumber ? (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <span
-                                  style={{
-                                    background: '#eff6ff',
-                                    color: '#2563eb',
-                                    fontSize: '0.72rem',
-                                    fontWeight: '800',
-                                    padding: '2px 6px',
-                                    borderRadius: '4px',
-                                  }}
-                                >
-                                  {o.shippingCarrier || 'USPS'}
-                                </span>
-                                <span style={{ fontFamily: 'monospace', fontWeight: '700', fontSize: '0.82rem', color: '#1e293b' }}>
-                                  {o.trackingNumber}
-                                </span>
-                                    </div>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                {o.trackingUrl && (
-                                  <a
-                                    href={o.trackingUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    style={{
-                                      fontSize: '0.74rem',
-                                      color: 'var(--primary)',
-                                      textDecoration: 'underline',
-                                      display: 'inline-flex',
-                                      alignItems: 'center',
-                                      gap: '3px',
-                                      fontWeight: '600',
-                                    }}
-                                  >
-                                    Track on Carrier <ExternalLink size={11} />
-                                  </a>
-                                )}
+                              ) : o.orderStatus === 'Shipped' || o.orderStatus === 'Delivered' ? (
                                 <button
                                   type="button"
                                   onClick={() => openTrackingModal(o, o.orderStatus)}
+                                  className="btn-pill"
                                   style={{
-                                    background: 'none',
-                                    border: 'none',
-                                    padding: '0',
-                                    color: '#64748b',
-                                    fontSize: '0.74rem',
-                                    cursor: 'pointer',
-                                    textDecoration: 'underline',
+                                    background: '#fef3c7',
+                                    color: '#b45309',
+                                    border: '1px solid #fde68a',
+                                    padding: '4px 10px',
+                                    fontSize: '0.75rem',
+                                    fontWeight: '700',
                                     display: 'inline-flex',
                                     alignItems: 'center',
-                                    gap: '2px',
+                                    gap: '4px',
                                   }}
-                                  title="Edit tracking number"
                                 >
-                                  <Edit2 size={11} /> Edit
+                                  <Truck size={12} /> + Add Tracking #
                                 </button>
-                                    </div>
-                                  </div>
-                          ) : o.orderStatus === 'Shipped' || o.orderStatus === 'Delivered' ? (
+                              ) : (
+                                <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>-</span>
+                              )}
+                            </td>
+                            {/* Status Change & Action Cell */}
+                            <td>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <select
+                                  value={o.orderStatus}
+                                  onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
+                                  className="form-input"
+                                  style={{ padding: '6px 10px', fontSize: '0.8rem', fontWeight: '600', minWidth: '115px' }}
+                                >
+                                  <option value="Pending">Pending</option>
+                                  <option value="Processing">Processing</option>
+                                  <option value="Shipped">Shipped</option>
+                                  <option value="Delivered">Delivered</option>
+                                </select>
+                                {o.orderStatus !== 'Shipped' && !o.trackingNumber && (
+                                  <button
+                                    type="button"
+                                    onClick={() => openTrackingModal(o, 'Shipped')}
+                                    style={{
+                                      background: '#f1f5f9',
+                                      border: '1px solid #cbd5e1',
+                                      borderRadius: '6px',
+                                      padding: '6px 8px',
+                                      color: '#475569',
+                                      cursor: 'pointer',
+                                      fontSize: '0.75rem',
+                                      fontWeight: '600',
+                                      display: 'inline-flex',
+                                      alignItems: 'center',
+                                      gap: '3px',
+                                    }}
+                                    title="Ship & Add Tracking"
+                                  >
+                                    <Truck size={13} />
+                                  </button>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Mobile Card View: Orders */}
+                  <div className="admin-mobile-cards">
+                    {filteredOrders.map((o) => (
+                      <div key={o.id} className="admin-mobile-card">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+                          <div>
+                            <div style={{ fontWeight: '800', fontSize: '0.95rem', fontFamily: 'monospace', color: '#0f172a' }}>
+                              #{o.id.slice(0, 8).toUpperCase()}
+                            </div>
+                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                              {new Date(o.createdAt).toLocaleDateString()}
+                            </div>
+                          </div>
+                          <div style={{ textAlign: 'right' }}>
+                            <strong style={{ color: 'var(--primary)', fontSize: '1.05rem', display: 'block' }}>
+                              ${Number(o.totalAmount).toFixed(2)}
+                            </strong>
+                            <span
+                              style={{
+                                background:
+                                  o.orderStatus === 'Delivered'
+                                    ? '#dcfce7'
+                                    : o.orderStatus === 'Shipped'
+                                      ? '#dbeafe'
+                                      : o.orderStatus === 'Processing'
+                                        ? '#fef3c7'
+                                        : '#f1f5f9',
+                                color:
+                                  o.orderStatus === 'Delivered'
+                                    ? '#15803d'
+                                    : o.orderStatus === 'Shipped'
+                                      ? '#1d4ed8'
+                                      : o.orderStatus === 'Processing'
+                                        ? '#b45309'
+                                        : '#475569',
+                                padding: '2px 9px',
+                                borderRadius: 'var(--radius-full)',
+                                fontSize: '0.74rem',
+                                fontWeight: '700',
+                                display: 'inline-block',
+                              }}
+                            >
+                              {o.orderStatus}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div style={{ fontSize: '0.84rem', color: '#334155', lineHeight: '1.45', background: '#f8fafc', padding: '10px', borderRadius: '10px' }}>
+                          <div><strong>{o.customerName}</strong> · {o.customerEmail}</div>
+                          <div style={{ color: '#64748b', fontSize: '0.8rem', marginTop: '3px' }}>{o.shippingAddress}</div>
+                          <div style={{ color: '#0369a1', fontSize: '0.78rem', marginTop: '3px', fontWeight: '600' }}>
+                            🚚 {o.shippingMethod || 'Standard USA Shipping'}
+                          </div>
+                        </div>
+
+                        {o.trackingNumber && (
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px', fontSize: '0.8rem' }}>
+                            <span>
+                              <strong style={{ color: '#2563eb' }}>{o.shippingCarrier || 'USPS'}:</strong>{' '}
+                              <span style={{ fontFamily: 'monospace', fontWeight: '700' }}>{o.trackingNumber}</span>
+                            </span>
                             <button
                               type="button"
                               onClick={() => openTrackingModal(o, o.orderStatus)}
-                              className="btn-pill"
-                              style={{
-                                background: '#fef3c7',
-                                color: '#b45309',
-                                border: '1px solid #fde68a',
-                                padding: '4px 10px',
-                                fontSize: '0.75rem',
-                                fontWeight: '700',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '4px',
-                              }}
+                              style={{ color: '#64748b', textDecoration: 'underline', fontSize: '0.76rem' }}
                             >
-                              <Truck size={12} /> + Add Tracking #
+                              Edit Tracking
                             </button>
-                          ) : (
-                            <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>-</span>
-                          )}
-                        </td>
-                        {/* Status Change & Action Cell */}
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <select
-                              value={o.orderStatus}
-                              onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
-                              className="form-input"
-                              style={{ padding: '6px 10px', fontSize: '0.8rem', fontWeight: '600', minWidth: '115px' }}
+                          </div>
+                        )}
+
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', paddingTop: '8px', borderTop: '1px solid var(--border-light)' }}>
+                          <select
+                            value={o.orderStatus}
+                            onChange={(e) => handleUpdateOrderStatus(o.id, e.target.value)}
+                            className="form-input"
+                            style={{ flex: 1, padding: '8px 10px', fontSize: '0.84rem', fontWeight: '600' }}
+                          >
+                            <option value="Pending">Pending</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                          </select>
+                          {!o.trackingNumber && (
+                            <button
+                              type="button"
+                              onClick={() => openTrackingModal(o, 'Shipped')}
+                              className="btn-pill"
+                              style={{ background: '#fef3c7', color: '#b45309', padding: '8px 12px', fontSize: '0.78rem', fontWeight: '700' }}
                             >
-                              <option value="Pending">Pending</option>
-                              <option value="Processing">Processing</option>
-                              <option value="Shipped">Shipped</option>
-                              <option value="Delivered">Delivered</option>
-                            </select>
-                            {o.orderStatus !== 'Shipped' && !o.trackingNumber && (
-                              <button
-                                type="button"
-                                onClick={() => openTrackingModal(o, 'Shipped')}
-                                style={{
-                                  background: '#f1f5f9',
-                                  border: '1px solid #cbd5e1',
-                                  borderRadius: '6px',
-                                  padding: '6px 8px',
-                                  color: '#475569',
-                                  cursor: 'pointer',
-                                  fontSize: '0.75rem',
-                                  fontWeight: '600',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '3px',
-                                }}
-                                title="Ship & Add Tracking"
-                              >
-                                <Truck size={13} />
-                              </button>
-                            )}
-                                </div>
-                        </td>
-                      </tr>
+                              <Truck size={13} />
+                              <span>Add Tracking</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
+                  </div>
+                  </>
+                )}
               </div>
             )}
           </div>
         )}
-      </div>
-    )}
-  </main>
+      </main>
 
       {/* ADD / EDIT PRODUCT MODAL */}
       {isProductModalOpen && (
@@ -2532,7 +2828,7 @@ export default function AdminPage() {
                   }}
                 >
                   {editingProduct ? <Edit2 size={20} /> : <Plus size={22} />}
-                      </div>
+                </div>
                 <div>
                   <h2 style={{ fontSize: '1.35rem', margin: 0, fontWeight: '700', color: '#0f172a' }}>
                     {editingProduct ? 'Edit Product Details' : 'Add New Product'}
@@ -2540,8 +2836,8 @@ export default function AdminPage() {
                   <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
                     {editingProduct ? 'Update product details in catalog' : 'Create and publish a new item to your store'}
                   </p>
-                      </div>
-                    </div>
+                </div>
+              </div>
 
               {/* High-visibility Close / Cut Button */}
               <button
@@ -2575,7 +2871,7 @@ export default function AdminPage() {
               >
                 <X size={20} />
               </button>
-                  </div>
+            </div>
 
             <form onSubmit={handleSaveProduct}>
               <div className="form-group">
@@ -2588,7 +2884,7 @@ export default function AdminPage() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                 />
-                    </div>
+              </div>
 
               {/* CATEGORIES SELECTION (MULTI-CATEGORY) */}
               <div className="form-group">
@@ -2751,7 +3047,7 @@ export default function AdminPage() {
                   value={formDesc}
                   onChange={(e) => setFormDesc(e.target.value)}
                 />
-                    </div>
+              </div>
 
               {/* SPECIAL OFFER CONFIGURATION SECTION */}
               <div
@@ -2784,8 +3080,8 @@ export default function AdminPage() {
                       <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
                         Provide volume discounts or a named single-item offer
                       </span>
-                          </div>
-                        </div>
+                    </div>
+                  </div>
 
                   {/* Toggle Switch */}
                   <label style={{ position: 'relative', display: 'inline-block', width: '46px', height: '24px', cursor: 'pointer', margin: 0 }}>
@@ -2823,7 +3119,7 @@ export default function AdminPage() {
                       />
                     </span>
                   </label>
-                      </div>
+                </div>
 
                 {formHasOffer && (
                   <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid #fef3c7' }}>
@@ -2878,15 +3174,15 @@ export default function AdminPage() {
                           <span>🏷️ Buy One Special</span>
                           <span style={{ fontSize: '0.74rem', fontWeight: '500' }}>Custom Name & % OFF</span>
                         </button>
-                            </div>
-                          </div>
+                      </div>
+                    </div>
 
                     {/* TIERED / VOLUME OFFER: Buy X Get Y% Off */}
                     {formOfferType === 'BUY_X_GET_Y' && (
                       <div style={{ background: '#ffffff', padding: '14px', borderRadius: '10px', border: '1px solid #fde68a' }}>
                         <div style={{ fontSize: '0.82rem', color: '#92400e', marginBottom: '10px', fontWeight: '600' }}>
                           Editable quantity and discount rate:
-                              </div>
+                        </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                           <div className="form-group" style={{ margin: 0 }}>
                             <label className="form-label" style={{ fontSize: '0.8rem' }}>Buy Quantity *</label>
@@ -2904,8 +3200,8 @@ export default function AdminPage() {
                                 onChange={(e) => setFormOfferMinQty(e.target.value)}
                               />
                               <span style={{ fontSize: '0.85rem', fontWeight: '600', color: '#475569' }}>units</span>
-                                  </div>
-                                </div>
+                            </div>
+                          </div>
 
                           <div className="form-group" style={{ margin: 0 }}>
                             <label className="form-label" style={{ fontSize: '0.8rem' }}>Discount Percentage *</label>
@@ -2924,22 +3220,22 @@ export default function AdminPage() {
                                 onChange={(e) => setFormOfferDiscount(e.target.value)}
                               />
                               <span style={{ fontSize: '0.85rem', fontWeight: '700', color: '#b45309' }}>% OFF</span>
-                                  </div>
-                                </div>
-                              </div>
+                            </div>
+                          </div>
+                        </div>
 
                         {/* Live Preview */}
                         <div style={{ marginTop: '12px', padding: '10px', background: '#fefce8', borderRadius: '8px', border: '1px dashed #f59e0b', fontSize: '0.82rem' }}>
                           <div style={{ fontWeight: '700', color: '#b45309', marginBottom: '2px' }}>
                             🏷️ Offer Tag: Buy {formOfferMinQty || 2} Get {formOfferDiscount || 15}% OFF
-                                </div>
+                          </div>
                           {formPrice && !isNaN(parseFloat(formPrice)) && (
                             <div style={{ color: '#475569' }}>
                               Regular: ${parseFloat(formPrice).toFixed(2)} → If buying {formOfferMinQty || 2}+: <strong style={{ color: '#16a34a' }}>${(parseFloat(formPrice) * (1 - (parseFloat(formOfferDiscount) || 0) / 100)).toFixed(2)} each</strong>
-                                  </div>
-                          )}
-                              </div>
                             </div>
+                          )}
+                        </div>
+                      </div>
                     )}
 
                     {/* SINGLE BUY SPECIAL: Custom Name & % Off (Exclusive - other offers invisible) */}
@@ -2947,7 +3243,7 @@ export default function AdminPage() {
                       <div style={{ background: '#ffffff', padding: '14px', borderRadius: '10px', border: '1px solid #fde68a' }}>
                         <div style={{ fontSize: '0.82rem', color: '#b45309', marginBottom: '10px', fontWeight: '600' }}>
                           🔒 Single-item offer: other tiered offers are invisible.
-                              </div>
+                        </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '12px' }}>
                           <div className="form-group" style={{ margin: 0 }}>
                             <label className="form-label" style={{ fontSize: '0.8rem' }}>Custom Offer Name *</label>
@@ -2960,7 +3256,7 @@ export default function AdminPage() {
                               value={formOfferName}
                               onChange={(e) => setFormOfferName(e.target.value)}
                             />
-                                </div>
+                          </div>
 
                           <div className="form-group" style={{ margin: 0 }}>
                             <label className="form-label" style={{ fontSize: '0.8rem' }}>Discount Percentage *</label>
@@ -2978,26 +3274,26 @@ export default function AdminPage() {
                                 onChange={(e) => setFormOfferDiscount(e.target.value)}
                               />
                               <span style={{ fontSize: '0.85rem', fontWeight: '700', color: '#b45309' }}>% OFF</span>
-                                  </div>
-                                </div>
-                              </div>
+                            </div>
+                          </div>
+                        </div>
 
                         {/* Live Preview */}
                         <div style={{ marginTop: '12px', padding: '10px', background: '#fefce8', borderRadius: '8px', border: '1px dashed #f59e0b', fontSize: '0.82rem' }}>
                           <div style={{ fontWeight: '700', color: '#b45309', marginBottom: '2px' }}>
                             🏷️ Offer Tag: {formOfferName || 'Special Offer'} ({formOfferDiscount || 20}% OFF)
-                                </div>
+                          </div>
                           {formPrice && !isNaN(parseFloat(formPrice)) && (
                             <div style={{ color: '#475569' }}>
                               Original: <span style={{ textDecoration: 'line-through' }}>${parseFloat(formPrice).toFixed(2)}</span> → <strong style={{ color: '#16a34a' }}>Sale: ${(parseFloat(formPrice) * (1 - (parseFloat(formOfferDiscount) || 0) / 100)).toFixed(2)}</strong> (Save ${(parseFloat(formPrice) * ((parseFloat(formOfferDiscount) || 0) / 100)).toFixed(2)})
-                                  </div>
-                          )}
-                              </div>
                             </div>
-                    )}
+                          )}
                         </div>
+                      </div>
+                    )}
+                  </div>
                 )}
-                    </div>
+              </div>
 
               {/* SHIPPING METHODS & DELIVERY SCHEDULE */}
               <div
@@ -3448,8 +3744,8 @@ export default function AdminPage() {
                         '7 business days',
                         '10 business days',
                       ].includes(formHandlingTimeChoice) && (
-                        <option value={formHandlingTimeChoice}>{formHandlingTimeChoice}</option>
-                      )}
+                          <option value={formHandlingTimeChoice}>{formHandlingTimeChoice}</option>
+                        )}
                     </select>
                   </div>
 
@@ -3524,10 +3820,10 @@ export default function AdminPage() {
                 >
                   {savingProduct ? 'Saving...' : editingProduct ? 'Save Changes' : 'Create Product 🚀'}
                 </button>
-                    </div>
-            </form>
-                </div>
               </div>
+            </form>
+          </div>
+        </div>
       )}
 
       {/* CREATE CATEGORY MODAL */}
@@ -3575,7 +3871,7 @@ export default function AdminPage() {
                   }}
                 >
                   <Tags size={20} />
-                      </div>
+                </div>
                 <div>
                   <h2 style={{ fontSize: '1.25rem', margin: 0, fontWeight: '700', color: '#0f172a' }}>
                     {editingCategory ? 'Edit Category' : 'Add New Category'}
@@ -3671,10 +3967,10 @@ export default function AdminPage() {
                 </button>
               </div>
             </form>
-                </div>
-              </div>
+          </div>
+        </div>
       )}
-      
+
       {/* ADD / EDIT TRACKING MODAL */}
       {isTrackingModalOpen && trackingModalOrder && (
         <div

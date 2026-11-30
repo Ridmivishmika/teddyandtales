@@ -6,8 +6,9 @@ import { getUserFromRequest } from '@/lib/auth';
 
 export async function GET(request, { params }) {
   try {
+    const { id } = await params;
     await connectDB();
-    const product = await Product.findById(params.id).lean();
+    const product = await Product.findById(id).lean();
     if (!product) {
       return NextResponse.json({ message: 'Product not found' }, { status: 404 });
     }
@@ -26,6 +27,7 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
   try {
+    const { id } = await params;
     const authUser = getUserFromRequest(request);
     if (!authUser || authUser.role !== 'Admin') {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
@@ -54,11 +56,23 @@ export async function PUT(request, { params }) {
       badge,
       tags,
       variants,
+      shippingMethod,
+      shippingOptions,
+      shippingCost,
+      isFreeShipping,
+      estimatedDeliveryTime,
+      handlingTime,
+      returnPolicy,
+      hasOffer,
+      offerType,
+      offerName,
+      offerDiscountPercent,
+      offerMinQuantity,
     } = body;
 
     const updateData = {};
     if (title || name) updateData.title = (title || name).trim();
-    if (description !== undefined) updateData.description = description;
+    if (description !== undefined) updateData.description = description || '';
     if (price !== undefined) updateData.price = parseFloat(price);
     if (compareAtPrice !== undefined) updateData.compareAtPrice = compareAtPrice ? parseFloat(compareAtPrice) : null;
     if (costPrice !== undefined) updateData.costPrice = costPrice ? parseFloat(costPrice) : null;
@@ -67,13 +81,30 @@ export async function PUT(request, { params }) {
     if (stockQuantity !== undefined || stock !== undefined) {
       updateData.stockQuantity = parseInt(stockQuantity !== undefined ? stockQuantity : stock, 10);
     }
-    if (imageUrl !== undefined) updateData.imageUrl = imageUrl;
+    if (imageUrl !== undefined) {
+      updateData.imageUrl = imageUrl || '';
+      if (images === undefined) {
+        updateData.images = imageUrl ? [imageUrl] : [];
+      }
+    }
     if (images !== undefined) updateData.images = Array.isArray(images) ? images : [];
     if (isActive !== undefined) updateData.isActive = isActive;
     if (isFeatured !== undefined) updateData.isFeatured = isFeatured;
     if (badge !== undefined) updateData.badge = badge;
     if (tags !== undefined) updateData.tags = Array.isArray(tags) ? tags : [];
     if (variants !== undefined) updateData.variants = Array.isArray(variants) ? variants : [];
+    if (shippingMethod !== undefined) updateData.shippingMethod = shippingMethod || '';
+    if (shippingOptions !== undefined) updateData.shippingOptions = shippingOptions || '';
+    if (shippingCost !== undefined) updateData.shippingCost = parseFloat(shippingCost) || 0;
+    if (isFreeShipping !== undefined) updateData.isFreeShipping = Boolean(isFreeShipping);
+    if (estimatedDeliveryTime !== undefined) updateData.estimatedDeliveryTime = estimatedDeliveryTime || '';
+    if (handlingTime !== undefined) updateData.handlingTime = handlingTime || '1 Business Day';
+    if (returnPolicy !== undefined) updateData.returnPolicy = returnPolicy || '';
+    if (hasOffer !== undefined) updateData.hasOffer = Boolean(hasOffer);
+    if (offerType !== undefined) updateData.offerType = offerType || null;
+    if (offerName !== undefined) updateData.offerName = offerName || null;
+    if (offerDiscountPercent !== undefined) updateData.offerDiscountPercent = parseFloat(offerDiscountPercent) || 0;
+    if (offerMinQuantity !== undefined) updateData.offerMinQuantity = parseInt(offerMinQuantity, 10) || 1;
 
     if (categoryId) {
       if (categoryId.match(/^[0-9a-fA-F]{24}$/)) {
@@ -93,7 +124,7 @@ export async function PUT(request, { params }) {
       updateData.categoryName = categoryName;
     }
 
-    const updated = await Product.findByIdAndUpdate(params.id, updateData, { new: true }).lean();
+    const updated = await Product.findByIdAndUpdate(id, updateData, { new: true }).lean();
     if (!updated) {
       return NextResponse.json({ message: 'Product not found' }, { status: 404 });
     }
@@ -113,13 +144,14 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
+    const { id } = await params;
     const authUser = getUserFromRequest(request);
     if (!authUser || authUser.role !== 'Admin') {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
     await connectDB();
-    const deleted = await Product.findByIdAndDelete(params.id);
+    const deleted = await Product.findByIdAndDelete(id);
     if (!deleted) {
       return NextResponse.json({ message: 'Product not found' }, { status: 404 });
     }

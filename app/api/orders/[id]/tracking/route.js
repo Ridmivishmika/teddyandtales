@@ -5,6 +5,7 @@ import { getUserFromRequest } from '@/lib/auth';
 
 export async function PUT(request, { params }) {
   try {
+    const { id } = await params;
     const authUser = getUserFromRequest(request);
     if (!authUser || authUser.role !== 'Admin') {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
@@ -20,7 +21,7 @@ export async function PUT(request, { params }) {
     if (trackingUrl !== undefined) updateData.trackingUrl = trackingUrl;
     if (orderStatus) updateData.orderStatus = orderStatus;
 
-    const updated = await Order.findByIdAndUpdate(params.id, updateData, { new: true }).lean();
+    const updated = await Order.findByIdAndUpdate(id, updateData, { new: true }).lean();
     if (!updated) {
       return NextResponse.json({ message: 'Order not found' }, { status: 404 });
     }

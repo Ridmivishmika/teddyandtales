@@ -6,8 +6,13 @@ import { getUserFromRequest } from '@/lib/auth';
 export async function GET() {
   try {
     await connectDB();
-    const categories = await Category.find({ isActive: true }).sort({ name: 1 });
-    return NextResponse.json(categories);
+    const categories = await Category.find({ isActive: true }).sort({ name: 1 }).lean();
+    return NextResponse.json(
+      categories.map((c) => ({
+        ...c,
+        id: c._id.toString(),
+      }))
+    );
   } catch (error) {
     console.error('Fetch categories error:', error);
     return NextResponse.json(
