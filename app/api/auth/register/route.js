@@ -7,9 +7,24 @@ export async function POST(request) {
   try {
     await connectDB();
     const body = await request.json();
-    const { name, email, password, phone } = body;
+    const {
+      name,
+      firstName,
+      lastName,
+      email,
+      password,
+      phone,
+      phoneNumber,
+      address,
+      zipCode,
+      postalCode,
+      nationality,
+      country,
+    } = body;
 
-    if (!name || !email || !password) {
+    const fullName = (name || [firstName, lastName].filter(Boolean).join(' ')).trim();
+
+    if (!fullName || !email || !password) {
       return NextResponse.json(
         { message: 'Name, email, and password are required' },
         { status: 400 }
@@ -31,14 +46,20 @@ export async function POST(request) {
     const role = userCount === 0 ? 'Admin' : 'User';
 
     const user = await User.create({
-      name: name.trim(),
+      name: fullName,
       email: email.toLowerCase().trim(),
       password: hashedPassword,
-      phone: phone || '',
+      phone: phone || phoneNumber || '',
+      address: address || '',
+      postalCode: postalCode || zipCode || '',
+      country: country || nationality || '',
       role,
     });
 
     const token = signToken(user);
+    const nameParts = user.name.split(/\s+/);
+    const respFirstName = firstName || nameParts[0] || 'Customer';
+    const respLastName = lastName || nameParts.slice(1).join(' ') || '';
 
     return NextResponse.json(
       {
@@ -46,9 +67,15 @@ export async function POST(request) {
         user: {
           id: user._id.toString(),
           name: user.name,
+          firstName: respFirstName,
+          lastName: respLastName,
           email: user.email,
           role: user.role,
           phone: user.phone,
+          phoneNumber: user.phone,
+          address: user.address,
+          postalCode: user.postalCode,
+          country: user.country,
         },
       },
       { status: 201 }
