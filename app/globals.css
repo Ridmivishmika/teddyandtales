@@ -225,6 +225,28 @@ button {
   gap: 12px;
 }
 
+.mobile-nav-controls {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-hamburger-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: #f8fafc;
+  border: 2px solid var(--border-light);
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav-menu {
+  display: none;
+}
+
 .btn-pill {
   padding: 10px 22px;
   border-radius: var(--radius-full);
@@ -906,9 +928,54 @@ button {
   }
 
   .nav-actions {
+    display: none;
+  }
+
+  .mobile-nav-controls {
+    display: flex;
+  }
+
+  .mobile-nav-menu {
+    display: flex;
+    flex-direction: column;
     gap: 6px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
+    padding: 12px 0 16px;
+    border-top: 1px solid var(--border-light);
+    animation: fadeIn 0.18s ease;
+  }
+
+  .mobile-nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: #f8fafc;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .mobile-nav-item:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+
+  .mobile-nav-user-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border-light);
+  }
+
+  .mobile-nav-user-info {
+    padding: 4px 6px 6px;
   }
 
   .nav-profile-dropdown {

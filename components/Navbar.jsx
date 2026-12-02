@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Search, ShoppingCart, User, LogOut, PackageSearch, Package, UserCog, ShoppingBag } from 'lucide-react';
+import { Search, ShoppingCart, User, LogOut, PackageSearch, Package, UserCog, ShoppingBag, Menu, X } from 'lucide-react';
 import EditProfileModal from './EditProfileModal';
 
 export default function Navbar({
@@ -19,6 +19,18 @@ export default function Navbar({
 }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const [editProfileOpen, setEditProfileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleShopClick = (e) => {
+    setMobileMenuOpen(false);
+    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+      const el = document.getElementById('catalog-section');
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
     <header className="navbar-wrapper">
@@ -43,20 +55,34 @@ export default function Navbar({
               />
             </div>
 
+            {/* Mobile Right Controls: Cart + Hamburger */}
+            <div className="mobile-nav-controls">
+              <button
+                type="button"
+                className="cart-btn"
+                onClick={onOpenCart}
+                aria-label="Shopping Cart"
+              >
+                <ShoppingCart size={20} />
+                <span className="cart-badge">{cartCount}</span>
+              </button>
+              <button
+                type="button"
+                className="mobile-hamburger-btn"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
+
             <div className="nav-actions">
               <Link
                 href="/#catalog-section"
                 className="btn-pill btn-secondary"
                 title="Browse full catalog products"
-                onClick={(e) => {
-                  if (typeof window !== 'undefined' && window.location.pathname === '/') {
-                    const el = document.getElementById('catalog-section');
-                    if (el) {
-                      e.preventDefault();
-                      el.scrollIntoView({ behavior: 'smooth' });
-                    }
-                  }
-                }}
+                onClick={handleShopClick}
                 style={{ fontWeight: '700', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
                 <ShoppingBag size={17} />
@@ -227,6 +253,86 @@ export default function Navbar({
               </button>
             </div>
           </div>
+
+          {/* Mobile Hamburger Dropdown Menu */}
+          {mobileMenuOpen && (
+            <nav className="mobile-nav-menu" aria-label="Mobile Navigation">
+              <Link href="/#catalog-section" className="mobile-nav-item" onClick={handleShopClick}>
+                <ShoppingBag size={18} />
+                <span>Shop</span>
+              </Link>
+
+              <button
+                type="button"
+                className="mobile-nav-item"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenTracker();
+                }}
+              >
+                <PackageSearch size={18} />
+                <span>Track Order</span>
+              </button>
+
+              <Link
+                href="/orders"
+                className="mobile-nav-item"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Package size={18} />
+                <span>My Purchases &amp; Orders</span>
+              </Link>
+
+              {buyerUser ? (
+                <div className="mobile-nav-user-box">
+                  <div className="mobile-nav-user-info">
+                    <div style={{ fontWeight: '700', color: 'var(--text-dark)' }}>
+                      {buyerUser.firstName} {buyerUser.lastName}
+                    </div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                      {buyerUser.email}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="mobile-nav-item"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setEditProfileOpen(true);
+                    }}
+                  >
+                    <UserCog size={18} style={{ color: 'var(--primary)' }} />
+                    <span>Edit Profile</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="mobile-nav-item"
+                    style={{ color: '#e53e3e' }}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onLogoutBuyer();
+                    }}
+                  >
+                    <LogOut size={18} />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="btn-pill btn-primary"
+                  style={{ width: '100%', justifyContent: 'center', marginTop: '6px' }}
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenAuth();
+                  }}
+                >
+                  <User size={18} />
+                  <span>Buyer Login</span>
+                </button>
+              )}
+            </nav>
+          )}
         </div>
 
         {buyerUser && (
