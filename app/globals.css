@@ -823,6 +823,22 @@ button {
   display: none;
 }
 
+.admin-mobile-hamburger-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #ffffff;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-mobile-menu {
+  display: none;
+}
+
 /* Toast Notifications */
 .toast-container {
   position: fixed;
@@ -1051,24 +1067,45 @@ button {
     gap: 10px !important;
   }
 
-  .admin-nav-tabs {
+  .admin-nav-tabs,
+  .admin-right-controls {
+    display: none !important;
+  }
+
+  .admin-mobile-hamburger-btn {
+    display: flex;
+  }
+
+  .admin-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px 4px;
+    margin-top: 10px;
+    border-top: 1px solid #1e293b;
+    animation: fadeIn 0.18s ease;
+  }
+
+  .admin-mobile-nav-item {
     width: 100%;
-    overflow-x: auto;
-    flex-wrap: nowrap !important;
-    padding-bottom: 4px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
   }
 
-  .admin-nav-tabs::-webkit-scrollbar {
-    display: none;
-  }
-
-  .admin-nav-tabs button {
-    white-space: nowrap;
-    flex-shrink: 0;
-    padding: 7px 12px !important;
-    font-size: 0.82rem !important;
+  .admin-mobile-nav-item.active {
+    background: #38bdf8;
+    color: #0f172a;
+    border-color: #38bdf8;
   }
 
   .admin-grid-2 {

@@ -30,6 +30,7 @@ import {
   AlertTriangle,
   Filter,
   UserPlus,
+  Menu,
 } from 'lucide-react';
 import ImageDropzone from '../../components/ImageDropzone';
 import EditProfileModal from '../../components/EditProfileModal';
@@ -79,6 +80,7 @@ export default function AdminPage() {
   const [adminUser, setAdminUser] = useState(null);
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'products' | 'categories' | 'orders'
   const [adminDropdownOpen, setAdminDropdownOpen] = useState(false);
+  const [adminMobileMenuOpen, setAdminMobileMenuOpen] = useState(false);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
 
   // Product Search and Filter State
@@ -937,6 +939,17 @@ export default function AdminPage() {
             <span className="admin-badge">Admin</span>
           </div>
 
+          {/* Mobile Hamburger Button */}
+          <button
+            type="button"
+            className="admin-mobile-hamburger-btn"
+            onClick={() => setAdminMobileMenuOpen((prev) => !prev)}
+            aria-label={adminMobileMenuOpen ? 'Close admin menu' : 'Open admin menu'}
+            aria-expanded={adminMobileMenuOpen}
+          >
+            {adminMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+
           {/* Navigation Items in Navbar */}
           <div className="admin-nav-tabs" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             {/* Overview Tab */}
@@ -1033,7 +1046,7 @@ export default function AdminPage() {
           </div>
 
           {/* Right Utility Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="admin-right-controls" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Link
               href="/"
               style={{
@@ -1190,6 +1203,69 @@ export default function AdminPage() {
             </div>
           </div>
         </div>
+
+        {/* Mobile Admin Hamburger Menu */}
+        {adminMobileMenuOpen && (
+          <nav className="admin-mobile-menu" aria-label="Admin Mobile Navigation">
+            <button
+              type="button"
+              className={`admin-mobile-nav-item ${activeTab === 'overview' ? 'active' : ''}`}
+              onClick={() => { setActiveTab('overview'); setAdminMobileMenuOpen(false); }}
+            >
+              <LayoutDashboard size={17} />
+              <span>Overview</span>
+            </button>
+            <button
+              type="button"
+              className={`admin-mobile-nav-item ${activeTab === 'products' ? 'active' : ''}`}
+              onClick={() => { setActiveTab('products'); setAdminMobileMenuOpen(false); }}
+            >
+              <Package size={17} />
+              <span>Products ({products.length})</span>
+            </button>
+            <button
+              type="button"
+              className={`admin-mobile-nav-item ${activeTab === 'categories' ? 'active' : ''}`}
+              onClick={() => { setActiveTab('categories'); setAdminMobileMenuOpen(false); }}
+            >
+              <Tags size={17} />
+              <span>Categories ({categories.length})</span>
+            </button>
+            <button
+              type="button"
+              className={`admin-mobile-nav-item ${activeTab === 'orders' ? 'active' : ''}`}
+              onClick={() => { setActiveTab('orders'); setAdminMobileMenuOpen(false); }}
+            >
+              <ShoppingCart size={17} />
+              <span>Orders ({orders.length})</span>
+            </button>
+            <Link
+              href="/"
+              className="admin-mobile-nav-item"
+              onClick={() => setAdminMobileMenuOpen(false)}
+            >
+              <ExternalLink size={17} />
+              <span>Storefront</span>
+            </Link>
+            <button
+              type="button"
+              className="admin-mobile-nav-item"
+              onClick={() => { setAdminMobileMenuOpen(false); setIsEditProfileOpen(true); }}
+            >
+              <UserCog size={17} style={{ color: '#38bdf8' }} />
+              <span>Edit Profile</span>
+            </button>
+            <button
+              type="button"
+              className="admin-mobile-nav-item"
+              style={{ color: '#f87171' }}
+              onClick={() => { setAdminMobileMenuOpen(false); handleAdminLogout(); }}
+            >
+              <LogOut size={17} />
+              <span>Sign Out</span>
+            </button>
+          </nav>
+        )}
       </header>
 
       {/* Action Notification Banner */}
