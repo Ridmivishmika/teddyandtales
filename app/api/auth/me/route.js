@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
-import { getUserFromRequest } from '@/lib/auth';
+import { getUserFromRequest, serializeUser } from '@/lib/auth';
 
 export async function GET(request) {
   try {
@@ -16,18 +16,7 @@ export async function GET(request) {
       return NextResponse.json({ message: 'User not found' }, { status: 404 });
     }
 
-    return NextResponse.json({
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      phone: user.phone,
-      address: user.address,
-      city: user.city,
-      postalCode: user.postalCode,
-      country: user.country,
-      createdAt: user.createdAt,
-    });
+    return NextResponse.json(serializeUser(user));
   } catch (error) {
     console.error('Get profile error:', error);
     return NextResponse.json(
@@ -46,17 +35,34 @@ export async function PUT(request) {
 
     await connectDB();
     const body = await request.json();
-    const { name, phone, address, city, postalCode, country } = body;
+    const {
+      name,
+      firstName,
+      lastName,
+      email,
+      phone,
+      phoneNumber,
+      address,
+      city,
+      postalCode,
+      country,
+      nationality,
+    } = body;
+
+    const resolvedName = (name || [firstName, lastName].filter(Boolean).join(' ')).trim();
+    const resolvedPhone = phone !== undefined ? phone : phoneNumber;
+    const resolvedCountry = country !== undefined ? country : nationality;
 
     const updatedUser = await User.findByIdAndUpdate(
       authUser.userId,
       {
-        ...(name && { name: name.trim() }),
-        ...(phone !== undefined && { phone }),
-        ...(address !== undefined && { address }),
+        ...(resolvedName && { name: resolvedName }),
+        ...(email && { email: email.trim().toLowerCase() }),
+        ...(resolvedPhone !== undefined && { phone: resolvedPhone || '' }),
+        ...(address !== undefined && { address: address || '' }),
         ...(city !== undefined && { city }),
         ...(postalCode !== undefined && { postalCode }),
-        ...(country !== undefined && { country }),
+        ...(resolvedCountry !== undefined && { country: resolvedCountry || '' }),
       },
       { new: true, runValidators: true }
     ).select('-password');
@@ -65,17 +71,7 @@ export async function PUT(request) {
       return NextResponse.json({ message: 'User not found' }, { status: 404 });
     }
 
-    return NextResponse.json({
-      id: updatedUser._id.toString(),
-      name: updatedUser.name,
-      email: updatedUser.email,
-      role: updatedUser.role,
-      phone: updatedUser.phone,
-      address: updatedUser.address,
-      city: updatedUser.city,
-      postalCode: updatedUser.postalCode,
-      country: updatedUser.country,
-    });
+    return NextResponse.json(serializeUser(updatedUser));
   } catch (error) {
     console.error('Update profile error:', error);
     return NextResponse.json(

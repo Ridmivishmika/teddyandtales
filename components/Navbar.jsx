@@ -159,13 +159,10 @@ export default function Navbar({
                         </div>
                       </div>
 
-                      {/* Edit Profile Button */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setProfileOpen(false);
-                          setEditProfileOpen(true);
-                        }}
+                      {/* Edit Profile Link */}
+                      <Link
+                        href="/profile"
+                        onClick={() => setProfileOpen(false)}
                         style={{
                           width: '100%',
                           display: 'flex',
@@ -175,16 +172,13 @@ export default function Navbar({
                           padding: '10px 0',
                           fontWeight: '700',
                           fontSize: '0.88rem',
-                          background: 'none',
-                          border: 'none',
-                          cursor: 'pointer',
-                          textAlign: 'left',
+                          textDecoration: 'none',
                           borderBottom: '1px solid var(--border-light)',
                         }}
                       >
                         <UserCog size={16} style={{ color: 'var(--primary)' }} />
                         <span>Edit Profile</span>
-                      </button>
+                      </Link>
 
                       {/* Buyer Orders Page Link */}
                       <Link
@@ -293,17 +287,14 @@ export default function Navbar({
                       {buyerUser.email}
                     </div>
                   </div>
-                  <button
-                    type="button"
+                  <Link
+                    href="/profile"
                     className="mobile-nav-item"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      setEditProfileOpen(true);
-                    }}
+                    onClick={() => setMobileMenuOpen(false)}
                   >
                     <UserCog size={18} style={{ color: 'var(--primary)' }} />
                     <span>Edit Profile</span>
-                  </button>
+                  </Link>
                   <button
                     type="button"
                     className="mobile-nav-item"

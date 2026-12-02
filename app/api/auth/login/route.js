@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
-import { comparePassword, signToken } from '@/lib/auth';
+import { comparePassword, signToken, serializeUser } from '@/lib/auth';
 
 export async function POST(request) {
   try {
@@ -37,17 +37,7 @@ export async function POST(request) {
     return NextResponse.json(
       {
         token,
-        user: {
-          id: user._id.toString(),
-          name: user.name,
-          email: user.email,
-          role: user.role,
-          phone: user.phone,
-          address: user.address,
-          city: user.city,
-          postalCode: user.postalCode,
-          country: user.country,
-        },
+        user: serializeUser(user),
       },
       { status: 200 }
     );

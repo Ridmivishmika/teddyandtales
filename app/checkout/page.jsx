@@ -18,6 +18,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { loadUserCart, saveUserCart, clearUserCart } from '../../lib/cartUtils';
 import Navbar from '../../components/Navbar';
 import CartDrawer from '../../components/CartDrawer';
 import OrderTrackerModal from '../../components/OrderTrackerModal';
@@ -59,7 +60,7 @@ export default function CheckoutPage() {
   const [errorMessage, setErrorMessage] = useState('');
 
   const showToast = (message, type = 'info') => {
-    const id = Date.now();
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setToasts((prev) => [...prev, { id, message, type }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -71,12 +72,12 @@ export default function CheckoutPage() {
     try {
       const storedToken = localStorage.getItem('teddy_buyer_token');
       const storedUser = localStorage.getItem('teddy_buyer_user');
-      const storedCart = localStorage.getItem('teddy_cart');
 
       if (storedToken && storedUser) {
         const parsed = JSON.parse(storedUser);
         setBuyerToken(storedToken);
         setBuyerUser(parsed);
+        setCartItems(loadUserCart(parsed));
         setFullName(`${parsed.firstName || ''} ${parsed.lastName || ''}`.trim());
         setEmail(parsed.email || '');
         setPhone(parsed.phoneNumber || '');
@@ -97,10 +98,6 @@ export default function CheckoutPage() {
           setStreetAddress(parsed.address);
         }
       }
-
-      if (storedCart) {
-        setCartItems(JSON.parse(storedCart));
-      }
     } catch (e) {
       console.error('Error loading checkout session:', e);
     } finally {
@@ -111,6 +108,7 @@ export default function CheckoutPage() {
   const handleLoginSuccess = (user, token) => {
     setBuyerUser(user);
     setBuyerToken(token);
+    setCartItems(loadUserCart(user));
     setFullName(`${user.firstName || ''} ${user.lastName || ''}`.trim());
     setEmail(user.email || '');
     setPhone(user.phoneNumber || '');
@@ -181,7 +179,7 @@ export default function CheckoutPage() {
     api.getProducts({ pageSize: 100 }).then((res) => {
       const list = Array.isArray(res) ? res : (Array.isArray(res?.items) ? res.items : []);
       if (list.length > 0) setCatalogProducts(list);
-    }).catch(() => {});
+    }).catch(() => { });
   }, []);
 
   // Enriched cart items with up-to-date shipping options from catalog
@@ -330,9 +328,6 @@ export default function CheckoutPage() {
         const redirectUrl = stripeRes?.sessionUrl || stripeRes?.url;
 
         if (redirectUrl) {
-          // Clear local shopping cart only after Stripe checkout session is ready
-          localStorage.removeItem('teddy_cart');
-          setCartItems([]);
           showToast('Redirecting to Stripe secure checkout... 💳', 'info');
           window.location.href = redirectUrl;
           return;
@@ -383,6 +378,7 @@ export default function CheckoutPage() {
           localStorage.removeItem('teddy_buyer_user');
           setBuyerToken(null);
           setBuyerUser(null);
+          setCartItems([]);
           showToast('Signed out of buyer account.', 'info');
         }}
       />
@@ -621,7 +617,7 @@ export default function CheckoutPage() {
                         value={state}
                         onChange={(e) => setState(e.target.value)}
                       >
-                        {['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'].map((st) => (
+                        {['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'].map((st) => (
                           <option key={st} value={st}>{st}</option>
                         ))}
                       </select>
@@ -1035,27 +1031,27 @@ export default function CheckoutPage() {
           if (newQty <= 0) {
             setCartItems((prev) => {
               const updated = prev.filter((i) => i.id !== productId);
-              localStorage.setItem('teddy_cart', JSON.stringify(updated));
+              saveUserCart(buyerUser, updated);
               return updated;
             });
             return;
           }
           setCartItems((prev) => {
             const updated = prev.map((i) => (i.id === productId ? { ...i, quantity: newQty } : i));
-            localStorage.setItem('teddy_cart', JSON.stringify(updated));
+            saveUserCart(buyerUser, updated);
             return updated;
           });
         }}
         onRemoveItem={(productId) => {
           setCartItems((prev) => {
             const updated = prev.filter((i) => i.id !== productId);
-            localStorage.setItem('teddy_cart', JSON.stringify(updated));
+            saveUserCart(buyerUser, updated);
             return updated;
           });
         }}
         onClearCart={() => {
           setCartItems([]);
-          localStorage.removeItem('teddy_cart');
+          clearUserCart(buyerUser);
         }}
         buyerUser={buyerUser}
         buyerToken={buyerToken}

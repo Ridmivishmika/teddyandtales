@@ -25,6 +25,7 @@ import {
   Package
 } from 'lucide-react';
 import { api } from '../../../lib/api';
+import { loadUserCart, saveUserCart } from '../../../lib/cartUtils';
 import Navbar from '../../../components/Navbar';
 import CartDrawer from '../../../components/CartDrawer';
 import AuthModal from '../../../components/AuthModal';
@@ -76,16 +77,19 @@ export default function ProductDetailPage() {
     try {
       const storedUser = localStorage.getItem('teddy_buyer_user');
       const storedToken = localStorage.getItem('teddy_buyer_token');
-      if (storedUser) {
+      if (storedUser && storedToken) {
+        const u = JSON.parse(storedUser);
+        setBuyerUser(u);
+        setBuyerToken(storedToken);
+        setReviewAuthor(`${u.firstName || ''} ${u.lastName || ''}`.trim());
+        setReviewEmail(u.email || '');
+        setCartItems(loadUserCart(u));
+      } else if (storedUser) {
         const u = JSON.parse(storedUser);
         setBuyerUser(u);
         setReviewAuthor(`${u.firstName || ''} ${u.lastName || ''}`.trim());
         setReviewEmail(u.email || '');
       }
-      if (storedToken) setBuyerToken(storedToken);
-
-      const storedCart = localStorage.getItem('teddy_cart');
-      if (storedCart) setCartItems(JSON.parse(storedCart));
     } catch (e) {
       console.warn('LocalStorage error:', e);
     }
@@ -175,6 +179,11 @@ export default function ProductDetailPage() {
   // Add to Cart Handler
   const handleAddToCart = (redirectCheckout = false) => {
     if (!product) return;
+    if (!buyerUser || !buyerToken) {
+      showToast('Please log in to add items to your cart. 🧸', 'info');
+      setIsAuthOpen(true);
+      return;
+    }
     if (product.stockQuantity <= 0) {
       showToast('This item is currently out of stock.', 'error');
       return;
@@ -204,11 +213,7 @@ export default function ProductDetailPage() {
     }
 
     setCartItems(currentCart);
-    try {
-      localStorage.setItem('teddy_cart', JSON.stringify(currentCart));
-    } catch (e) {
-      console.warn('Could not persist cart to localStorage:', e);
-    }
+    saveUserCart(buyerUser, currentCart);
 
     if (redirectCheckout) {
       router.push('/checkout');
@@ -1350,17 +1355,17 @@ export default function ProductDetailPage() {
           if (newQty <= 0) {
             const updated = cartItems.filter((i) => i.id !== pId);
             setCartItems(updated);
-            localStorage.setItem('teddy_cart', JSON.stringify(updated));
+            saveUserCart(buyerUser, updated);
           } else {
             const updated = cartItems.map((i) => (i.id === pId ? { ...i, quantity: newQty } : i));
             setCartItems(updated);
-            localStorage.setItem('teddy_cart', JSON.stringify(updated));
+            saveUserCart(buyerUser, updated);
           }
         }}
         onRemoveItem={(pId) => {
           const updated = cartItems.filter((i) => i.id !== pId);
           setCartItems(updated);
-          localStorage.setItem('teddy_cart', JSON.stringify(updated));
+          saveUserCart(buyerUser, updated);
         }}
         buyerUser={buyerUser}
         buyerToken={buyerToken}
@@ -1375,6 +1380,7 @@ export default function ProductDetailPage() {
         onLoginSuccess={(user, token) => {
           setBuyerUser(user);
           setBuyerToken(token);
+          setCartItems(loadUserCart(user));
           setReviewAuthor(`${user.firstName || ''} ${user.lastName || ''}`.trim());
           setReviewEmail(user.email || '');
           showToast(`Welcome back, ${user.firstName}!`, 'success');

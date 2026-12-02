@@ -24,12 +24,13 @@ export default function EditProfileModal({
 
   useEffect(() => {
     if (user && isOpen) {
+      const nameParts = (user.name || '').trim().split(/\s+/).filter(Boolean);
       setEmail(user.email || '');
-      setFirstName(user.firstName || '');
-      setLastName(user.lastName || '');
-      setPhoneNumber(user.phoneNumber || '');
+      setFirstName(user.firstName || nameParts[0] || '');
+      setLastName(user.lastName || nameParts.slice(1).join(' ') || '');
+      setPhoneNumber(user.phoneNumber || user.phone || '');
       setAddress(user.address || '');
-      setNationality(user.nationality || 'USA');
+      setNationality(user.nationality || user.country || 'USA');
       setError('');
       setSuccess(false);
     }

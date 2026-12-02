@@ -12,6 +12,7 @@ import AuthModal from '../components/AuthModal';
 import OrderTrackerModal from '../components/OrderTrackerModal';
 import Toast from '../components/Toast';
 import { api } from '../lib/api';
+import { loadUserCart, saveUserCart, clearUserCart } from '../lib/cartUtils';
 import { Sparkles, SlidersHorizontal, Package, RefreshCw } from 'lucide-react';
 
 export default function StorefrontPage() {
@@ -46,13 +47,10 @@ export default function StorefrontPage() {
       const storedToken = localStorage.getItem('teddy_buyer_token');
       const storedUser = localStorage.getItem('teddy_buyer_user');
       if (storedToken && storedUser) {
+        const parsedUser = JSON.parse(storedUser);
         setBuyerToken(storedToken);
-        setBuyerUser(JSON.parse(storedUser));
-      }
-
-      const storedCart = localStorage.getItem('teddy_cart');
-      if (storedCart) {
-        setCartItems(JSON.parse(storedCart));
+        setBuyerUser(parsedUser);
+        setCartItems(loadUserCart(parsedUser));
       }
     } catch (e) {
       console.error('Error loading stored state:', e);
@@ -61,18 +59,14 @@ export default function StorefrontPage() {
     }
   }, []);
 
-  // Save Cart to localStorage whenever changed (only after initial load)
+  // Save Cart to localStorage whenever changed (only when logged in)
   useEffect(() => {
-    if (!cartLoaded) return;
-    try {
-      localStorage.setItem('teddy_cart', JSON.stringify(cartItems));
-    } catch (e) {
-      console.error('Error saving cart:', e);
-    }
-  }, [cartItems, cartLoaded]);
+    if (!cartLoaded || !buyerUser || !buyerToken) return;
+    saveUserCart(buyerUser, cartItems);
+  }, [cartItems, cartLoaded, buyerUser, buyerToken]);
 
   const showToast = (message, type = 'info') => {
-    const id = Date.now();
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setToasts((prev) => [...prev, { id, message, type }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -142,12 +136,26 @@ export default function StorefrontPage() {
     const sessionId = params.get('session_id');
     const orderPlaced = params.get('order_placed');
 
+    const clearPaidCart = () => {
+      try {
+        const rawUser = localStorage.getItem('teddy_buyer_user');
+        if (rawUser) {
+          clearUserCart(JSON.parse(rawUser));
+        }
+      } catch {
+        // ignore
+      }
+      setCartItems([]);
+    };
+
     if (orderPlaced) {
+      clearPaidCart();
       showToast('🎉 Order placed successfully! You can track your order anytime.', 'success');
       setRecentOrderCode(orderPlaced);
       setIsTrackerOpen(true);
       window.history.replaceState({}, document.title, window.location.pathname);
     } else if (paymentSuccess === 'true' && orderId) {
+      clearPaidCart();
       if (sessionId) {
         api.verifyStripeSession(sessionId, orderId)
           .then((res) => {
@@ -200,6 +208,12 @@ export default function StorefrontPage() {
 
   // Cart actions
   const handleAddToCart = (product, quantity = 1) => {
+    if (!buyerUser || !buyerToken) {
+      showToast('Please log in to add items to your cart. 🧸', 'info');
+      setIsAuthOpen(true);
+      return;
+    }
+
     setCartItems((prev) => {
       const existing = prev.find((item) => item.id === product.id);
       if (existing) {
@@ -264,6 +278,7 @@ export default function StorefrontPage() {
     localStorage.removeItem('teddy_buyer_user');
     setBuyerToken(null);
     setBuyerUser(null);
+    setCartItems([]);
     showToast('You have signed out of your buyer account.', 'info');
   };
 
@@ -498,6 +513,7 @@ export default function StorefrontPage() {
         onLoginSuccess={(user, token) => {
           setBuyerUser(user);
           setBuyerToken(token);
+          setCartItems(loadUserCart(user));
         }}
         showToast={showToast}
       />

@@ -19,6 +19,7 @@ import {
   Search,
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { loadUserCart, saveUserCart, clearUserCart } from '../../lib/cartUtils';
 import { formatShippingAddress } from '../../lib/orderUtils';
 import Navbar from '../../components/Navbar';
 import CartDrawer from '../../components/CartDrawer';
@@ -51,7 +52,7 @@ export default function BuyerOrdersPage() {
   const [toasts, setToasts] = useState([]);
 
   const showToast = (message, type = 'info') => {
-    const id = Date.now();
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setToasts((prev) => [...prev, { id, message, type }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -63,15 +64,12 @@ export default function BuyerOrdersPage() {
     try {
       const storedToken = localStorage.getItem('teddy_buyer_token');
       const storedUser = localStorage.getItem('teddy_buyer_user');
-      const storedCart = localStorage.getItem('teddy_cart');
 
       if (storedToken && storedUser) {
+        const parsed = JSON.parse(storedUser);
         setBuyerToken(storedToken);
-        setBuyerUser(JSON.parse(storedUser));
-      }
-
-      if (storedCart) {
-        setCartItems(JSON.parse(storedCart));
+        setBuyerUser(parsed);
+        setCartItems(loadUserCart(parsed));
       }
     } catch (e) {
       console.error('Error loading session or cart:', e);
@@ -133,7 +131,7 @@ export default function BuyerOrdersPage() {
     }
     setCartItems((prev) => {
       const updated = prev.map((item) => (item.id === productId ? { ...item, quantity: newQty } : item));
-      localStorage.setItem('teddy_cart', JSON.stringify(updated));
+      saveUserCart(buyerUser, updated);
       return updated;
     });
   };
@@ -141,7 +139,7 @@ export default function BuyerOrdersPage() {
   const handleRemoveFromCart = (productId) => {
     setCartItems((prev) => {
       const updated = prev.filter((item) => item.id !== productId);
-      localStorage.setItem('teddy_cart', JSON.stringify(updated));
+      saveUserCart(buyerUser, updated);
       return updated;
     });
     showToast('Item removed from cart', 'info');
@@ -149,7 +147,7 @@ export default function BuyerOrdersPage() {
 
   const handleClearCart = () => {
     setCartItems([]);
-    localStorage.removeItem('teddy_cart');
+    clearUserCart(buyerUser);
   };
 
   const totalCartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
@@ -167,6 +165,7 @@ export default function BuyerOrdersPage() {
     localStorage.removeItem('teddy_buyer_user');
     setBuyerToken(null);
     setBuyerUser(null);
+    setCartItems([]);
     setOrders([]);
     showToast('Signed out of customer account.', 'info');
   };
@@ -919,6 +918,7 @@ export default function BuyerOrdersPage() {
         onLoginSuccess={(user, token) => {
           setBuyerUser(user);
           setBuyerToken(token);
+          setCartItems(loadUserCart(user));
           loadOrders();
         }}
         showToast={showToast}

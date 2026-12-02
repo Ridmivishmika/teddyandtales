@@ -707,9 +707,12 @@ export default function AdminPage() {
                 }}
               />
             </div>
-            <h1 style={{ fontSize: '1.75rem', color: '#ffffff', marginBottom: '6px' }}>
-              Store Admin Portal
+            <h1 style={{ fontSize: '1.75rem', color: '#ffffff', marginBottom: '4px' }}>
+              Teddy and Tales
             </h1>
+            <div style={{ fontSize: '0.88rem', color: '#38bdf8', fontWeight: '700', marginBottom: '8px' }}>
+              And Treasure Hunt · Store Admin Portal
+            </div>
             <p style={{ color: '#94a3b8', fontSize: '0.9rem' }}>
               {adminAuthMode === 'login'
                 ? 'Sign in with your administrator credentials to manage products, restock items, and fulfill orders.'
@@ -934,7 +937,12 @@ export default function AdminPage() {
                   border: '2px solid rgba(255, 255, 255, 0.3)',
                 }}
               />
-              <span>Teddy and Tales</span>
+              <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
+                <span>Teddy and Tales</span>
+                <span style={{ fontSize: '0.7rem', fontWeight: '600', color: '#94a3b8', marginTop: '2px' }}>
+                  And Treasure Hunt
+                </span>
+              </div>
             </Link>
             <span className="admin-badge">Admin</span>
           </div>
@@ -1146,13 +1154,10 @@ export default function AdminPage() {
                     </div>
                   </div>
 
-                  {/* Edit Profile Button */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAdminDropdownOpen(false);
-                      setIsEditProfileOpen(true);
-                    }}
+                  {/* Edit Profile Link */}
+                  <Link
+                    href="/profile?role=admin"
+                    onClick={() => setAdminDropdownOpen(false)}
                     style={{
                       width: '100%',
                       display: 'flex',
@@ -1162,16 +1167,13 @@ export default function AdminPage() {
                       padding: '10px 0',
                       fontWeight: '600',
                       fontSize: '0.86rem',
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textAlign: 'left',
+                      textDecoration: 'none',
                       borderBottom: '1px solid #334155',
                     }}
                   >
                     <UserCog size={15} style={{ color: '#38bdf8' }} />
                     <span>Edit Profile</span>
-                  </button>
+                  </Link>
 
                   {/* Sign Out Button */}
                   <button
@@ -1247,14 +1249,14 @@ export default function AdminPage() {
               <ExternalLink size={17} />
               <span>Storefront</span>
             </Link>
-            <button
-              type="button"
+            <Link
+              href="/profile?role=admin"
               className="admin-mobile-nav-item"
-              onClick={() => { setAdminMobileMenuOpen(false); setIsEditProfileOpen(true); }}
+              onClick={() => setAdminMobileMenuOpen(false)}
             >
               <UserCog size={17} style={{ color: '#38bdf8' }} />
               <span>Edit Profile</span>
-            </button>
+            </Link>
             <button
               type="button"
               className="admin-mobile-nav-item"
