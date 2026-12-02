@@ -39,6 +39,7 @@ import {
   parseProductStructuredShipping,
   resolveShippingMethod,
 } from '../../lib/shipping';
+import { formatShippingAddress } from '../../lib/orderUtils';
 
 const SHIPPING_METHOD_PRESETS = [
   { name: 'Express Shipping', time: '7-14 business days', cost: 48.69 },
@@ -890,7 +891,7 @@ export default function AdminPage() {
       o.id?.toLowerCase().includes(q) ||
       o.customerName?.toLowerCase().includes(q) ||
       o.customerEmail?.toLowerCase().includes(q) ||
-      o.shippingAddress?.toLowerCase().includes(q) ||
+      formatShippingAddress(o.shippingAddress).toLowerCase().includes(q) ||
       o.trackingNumber?.toLowerCase().includes(q) ||
       o.shippingCarrier?.toLowerCase().includes(q) ||
       o.shippingMethod?.toLowerCase().includes(q) ||
@@ -2504,7 +2505,7 @@ export default function AdminPage() {
                             </td>
                             <td>
                               <div style={{ maxWidth: '200px', fontSize: '0.82rem', color: 'var(--text-dark)', lineHeight: '1.3' }}>
-                                {o.shippingAddress}
+                                {formatShippingAddress(o.shippingAddress)}
                               </div>
                             </td>
                             <td>
@@ -2723,7 +2724,7 @@ export default function AdminPage() {
 
                         <div style={{ fontSize: '0.84rem', color: '#334155', lineHeight: '1.45', background: '#f8fafc', padding: '10px', borderRadius: '10px' }}>
                           <div><strong>{o.customerName}</strong> · {o.customerEmail}</div>
-                          <div style={{ color: '#64748b', fontSize: '0.8rem', marginTop: '3px' }}>{o.shippingAddress}</div>
+                          <div style={{ color: '#64748b', fontSize: '0.8rem', marginTop: '3px' }}>{formatShippingAddress(o.shippingAddress)}</div>
                           <div style={{ color: '#0369a1', fontSize: '0.78rem', marginTop: '3px', fontWeight: '600' }}>
                             🚚 {o.shippingMethod || 'Standard USA Shipping'}
                           </div>
@@ -4062,7 +4063,7 @@ export default function AdminPage() {
                 gap: '4px',
               }}
             >
-              <div><strong>Deliver to:</strong> {trackingModalOrder.shippingAddress}</div>
+              <div><strong>Deliver to:</strong> {formatShippingAddress(trackingModalOrder.shippingAddress)}</div>
               {trackingModalOrder.shippingMethod && (
                 <div><strong>Selected Shipping:</strong> {trackingModalOrder.shippingMethod}</div>
               )}

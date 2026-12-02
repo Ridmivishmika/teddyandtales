@@ -59,8 +59,12 @@ const OrderSchema = new mongoose.Schema(
     },
     customerPhone: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
+    },
+    shippingMethod: {
+      type: String,
+      default: '',
     },
     shippingAddress: {
       address: { type: String, default: '' },

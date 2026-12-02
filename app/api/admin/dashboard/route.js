@@ -5,6 +5,7 @@ import Product from '@/models/Product';
 import User from '@/models/User';
 import Category from '@/models/Category';
 import { getUserFromRequest } from '@/lib/auth';
+import { serializeOrder } from '@/lib/orderUtils';
 
 export async function GET(request) {
   try {
@@ -47,10 +48,7 @@ export async function GET(request) {
       totalProducts,
       totalUsers,
       totalCategories,
-      recentOrders: recentOrders.map((o) => ({
-        ...o,
-        id: o._id.toString(),
-      })),
+      recentOrders: recentOrders.map(serializeOrder),
       lowStockProducts: lowStockProducts.map((p) => ({
         ...p,
         id: p._id.toString(),

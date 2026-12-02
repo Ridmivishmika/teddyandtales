@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Order from '@/models/Order';
 import { getUserFromRequest } from '@/lib/auth';
+import { serializeOrder } from '@/lib/orderUtils';
 
 export async function GET(request) {
   try {
@@ -17,12 +18,7 @@ export async function GET(request) {
       .sort({ createdAt: -1 })
       .lean();
 
-    return NextResponse.json(
-      orders.map((o) => ({
-        ...o,
-        id: o._id.toString(),
-      }))
-    );
+    return NextResponse.json(orders.map(serializeOrder));
   } catch (error) {
     return NextResponse.json({ message: error.message }, { status: 500 });
   }

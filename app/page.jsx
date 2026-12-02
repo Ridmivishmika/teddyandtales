@@ -35,6 +35,7 @@ export default function StorefrontPage() {
 
   // Cart & Buyer State
   const [cartItems, setCartItems] = useState([]);
+  const [cartLoaded, setCartLoaded] = useState(false);
   const [buyerUser, setBuyerUser] = useState(null);
   const [buyerToken, setBuyerToken] = useState(null);
   const [toasts, setToasts] = useState([]);
@@ -55,17 +56,20 @@ export default function StorefrontPage() {
       }
     } catch (e) {
       console.error('Error loading stored state:', e);
+    } finally {
+      setCartLoaded(true);
     }
   }, []);
 
-  // Save Cart to localStorage whenever changed
+  // Save Cart to localStorage whenever changed (only after initial load)
   useEffect(() => {
+    if (!cartLoaded) return;
     try {
       localStorage.setItem('teddy_cart', JSON.stringify(cartItems));
     } catch (e) {
       console.error('Error saving cart:', e);
     }
-  }, [cartItems]);
+  }, [cartItems, cartLoaded]);
 
   const showToast = (message, type = 'info') => {
     const id = Date.now();

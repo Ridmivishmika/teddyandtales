@@ -24,9 +24,19 @@ export async function POST(request) {
     if (!stripe) {
       // In development or when Stripe is not configured yet, return a mock session URL for testing
       console.warn('Stripe secret key not configured. Providing sandbox session response.');
+      const mockSessionId = `mock_session_${Date.now()}`;
+      let mockUrl;
+      if (successUrl) {
+        mockUrl = successUrl.includes('{CHECKOUT_SESSION_ID}')
+          ? successUrl.replace('{CHECKOUT_SESSION_ID}', mockSessionId)
+          : `${successUrl}${successUrl.includes('?') ? '&' : '?'}session_id=${mockSessionId}&order_id=${order._id}`;
+      } else {
+        mockUrl = `/orders?session_id=${mockSessionId}&order_id=${order._id}`;
+      }
       return NextResponse.json({
-        sessionId: `mock_session_${Date.now()}`,
-        url: `${successUrl || '/orders'}?session_id=mock_session_${Date.now()}&order_id=${order._id}`,
+        sessionId: mockSessionId,
+        url: mockUrl,
+        sessionUrl: mockUrl,
       });
     }
 
@@ -77,6 +87,7 @@ export async function POST(request) {
     return NextResponse.json({
       sessionId: session.id,
       url: session.url,
+      sessionUrl: session.url,
     });
   } catch (error) {
     console.error('Stripe checkout error:', error);

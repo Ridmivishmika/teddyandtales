@@ -19,6 +19,7 @@ import {
   Search,
 } from 'lucide-react';
 import { api } from '../../lib/api';
+import { formatShippingAddress } from '../../lib/orderUtils';
 import Navbar from '../../components/Navbar';
 import CartDrawer from '../../components/CartDrawer';
 import OrderTrackerModal from '../../components/OrderTrackerModal';
@@ -853,7 +854,7 @@ export default function BuyerOrdersPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                           <MapPin size={14} style={{ color: '#94a3b8' }} />
                           <span>
-                            <strong>Ship to:</strong> {order.shippingAddress}
+                            <strong>Ship to:</strong> {formatShippingAddress(order.shippingAddress)}
                           </span>
                         </div>
                         {order.shippingMethod && (

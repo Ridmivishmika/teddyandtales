@@ -204,7 +204,11 @@ export default function ProductDetailPage() {
     }
 
     setCartItems(currentCart);
-    localStorage.setItem('teddy_cart', JSON.stringify(currentCart));
+    try {
+      localStorage.setItem('teddy_cart', JSON.stringify(currentCart));
+    } catch (e) {
+      console.warn('Could not persist cart to localStorage:', e);
+    }
 
     if (redirectCheckout) {
       router.push('/checkout');
@@ -1353,11 +1357,15 @@ export default function ProductDetailPage() {
             localStorage.setItem('teddy_cart', JSON.stringify(updated));
           }
         }}
-        onRemove={(pId) => {
+        onRemoveItem={(pId) => {
           const updated = cartItems.filter((i) => i.id !== pId);
           setCartItems(updated);
           localStorage.setItem('teddy_cart', JSON.stringify(updated));
         }}
+        buyerUser={buyerUser}
+        buyerToken={buyerToken}
+        onOpenAuth={() => setIsAuthOpen(true)}
+        showToast={showToast}
       />
 
       {/* Auth Modal */}

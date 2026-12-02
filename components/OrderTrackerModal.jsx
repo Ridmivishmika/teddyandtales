@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { X, Search, PackageCheck, Truck, Clock, CheckCircle, ExternalLink } from 'lucide-react';
 import { api } from '../lib/api';
+import { formatShippingAddress } from '../lib/orderUtils';
 
 export default function OrderTrackerModal({
   isOpen,
@@ -216,7 +217,7 @@ export default function OrderTrackerModal({
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Destination:</span>
-                <span style={{ fontWeight: '600' }}>{order.shippingAddress}</span>
+                <span style={{ fontWeight: '600' }}>{formatShippingAddress(order.shippingAddress)}</span>
               </div>
               {order.shippingMethod && (
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>

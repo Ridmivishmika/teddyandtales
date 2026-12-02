@@ -317,12 +317,8 @@ export default function CheckoutPage() {
         })),
       };
 
-      // 1. Create order in ASP.NET Core database
+      // 1. Create order in database
       const createdOrder = await api.createOrder(orderPayload, buyerToken);
-
-      // Clear local shopping cart
-      localStorage.removeItem('teddy_cart');
-      setCartItems([]);
 
       // 2. Initiate Stripe Checkout Session
       try {
@@ -331,10 +327,14 @@ export default function CheckoutPage() {
         const cancelUrl = `${origin}/checkout?payment_canceled=true&order_id=${createdOrder.id}`;
 
         const stripeRes = await api.createStripeCheckoutSession(createdOrder.id, successUrl, cancelUrl);
+        const redirectUrl = stripeRes?.sessionUrl || stripeRes?.url;
 
-        if (stripeRes?.sessionUrl) {
+        if (redirectUrl) {
+          // Clear local shopping cart only after Stripe checkout session is ready
+          localStorage.removeItem('teddy_cart');
+          setCartItems([]);
           showToast('Redirecting to Stripe secure checkout... 💳', 'info');
-          window.location.href = stripeRes.sessionUrl;
+          window.location.href = redirectUrl;
           return;
         }
 
