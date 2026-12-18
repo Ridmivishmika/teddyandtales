@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { serializeOrder } from '@/lib/orderUtils';
+import { sendBuyerOrderStatusEmail } from '@/lib/email';
 
 export async function PUT(request, { params }) {
   try {
@@ -25,6 +26,8 @@ export async function PUT(request, { params }) {
       where: { id },
       data: updateData,
     });
+
+    await sendBuyerOrderStatusEmail(updated);
 
     return NextResponse.json(serializeOrder(updated));
   } catch (error) {

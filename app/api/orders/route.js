@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { serializeOrder } from '@/lib/orderUtils';
+import { sendOwnerNewOrderEmail } from '@/lib/email';
 
 function generateOrderNumber() {
   const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
@@ -125,6 +126,8 @@ export async function POST(request) {
           .catch(() => {});
       }
     }
+
+    await sendOwnerNewOrderEmail(order);
 
     return NextResponse.json(serializeOrder(order), { status: 201 });
   } catch (error) {

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import prisma from '@/lib/prisma';
+import { sendOwnerNewOrderEmail, sendBuyerOrderStatusEmail } from '@/lib/email';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,10 +16,14 @@ export async function GET(request) {
 
     if (sessionId && sessionId.startsWith('mock_session_')) {
       if (orderId) {
-        await prisma.order.update({
+        const updatedOrder = await prisma.order.update({
           where: { id: orderId },
           data: { paymentStatus: 'Paid', orderStatus: 'Confirmed' },
         });
+        await Promise.all([
+          sendOwnerNewOrderEmail(updatedOrder),
+          sendBuyerOrderStatusEmail(updatedOrder),
+        ]);
       }
       return NextResponse.json({ success: true, message: 'Mock payment verified successfully' });
     }
@@ -32,7 +37,7 @@ export async function GET(request) {
     if (session.payment_status === 'paid') {
       const targetOrderId = orderId || session.client_reference_id || session.metadata?.orderId;
       if (targetOrderId) {
-        await prisma.order.update({
+        const updatedOrder = await prisma.order.update({
           where: { id: targetOrderId },
           data: {
             paymentStatus: 'Paid',
@@ -40,6 +45,10 @@ export async function GET(request) {
             stripeSessionId: sessionId,
           },
         });
+        await Promise.all([
+          sendOwnerNewOrderEmail(updatedOrder),
+          sendBuyerOrderStatusEmail(updatedOrder),
+        ]);
       }
       return NextResponse.json({ success: true, status: 'paid' });
     }
