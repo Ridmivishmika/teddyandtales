@@ -1,11 +1,9 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import User from '@/models/User';
+import prisma from '@/lib/prisma';
 import { comparePassword, signToken, serializeUser } from '@/lib/auth';
 
 export async function POST(request) {
   try {
-    await connectDB();
     const body = await request.json();
     const { email, password } = body;
 
@@ -16,7 +14,9 @@ export async function POST(request) {
       );
     }
 
-    const user = await User.findOne({ email: email.toLowerCase().trim() });
+    const user = await prisma.user.findUnique({
+      where: { email: email.toLowerCase().trim() },
+    });
     if (!user) {
       return NextResponse.json(
         { message: 'Invalid email or password' },

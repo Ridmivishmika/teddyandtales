@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Order from '@/models/Order';
-import Product from '@/models/Product';
+import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { serializeOrder } from '@/lib/orderUtils';
 
@@ -18,8 +16,9 @@ export async function GET(request) {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
-    await connectDB();
-    const orders = await Order.find().sort({ createdAt: -1 }).lean();
+    const orders = await prisma.order.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
 
     return NextResponse.json(orders.map(serializeOrder));
   } catch (error) {
@@ -29,7 +28,6 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
-    await connectDB();
     const body = await request.json();
     const authUser = getUserFromRequest(request);
 
@@ -67,7 +65,7 @@ export async function POST(request) {
 
     const orderNumber = generateOrderNumber();
     const mappedItems = items.map((i) => ({
-      productId: i.productId || (i.id && i.id.match(/^[0-9a-fA-F]{24}$/) ? i.id : null),
+      productId: i.productId || i.id || null,
       title: i.title || i.name || i.productName || 'Stationery Item',
       price: parseFloat(i.price !== undefined ? i.price : (i.unitPrice || 0)),
       quantity: parseInt(i.quantity || 1, 10),
@@ -77,7 +75,12 @@ export async function POST(request) {
 
     const computedSubtotal = mappedItems.reduce((sum, i) => sum + i.price * i.quantity, 0);
     const finalSubtotal = subtotal !== undefined ? parseFloat(subtotal) : computedSubtotal;
-    const finalShippingFee = shippingFee !== undefined ? parseFloat(shippingFee) : (shippingCost !== undefined ? parseFloat(shippingCost) : 0);
+    const finalShippingFee =
+      shippingFee !== undefined
+        ? parseFloat(shippingFee)
+        : shippingCost !== undefined
+          ? parseFloat(shippingCost)
+          : 0;
     const finalDiscount = parseFloat(discount || 0);
     const calculatedTotal =
       totalAmount !== undefined
@@ -91,36 +94,39 @@ export async function POST(request) {
         ? { address: shippingAddress, country: country || 'United States' }
         : (shippingAddress || {});
 
-    const order = await Order.create({
-      orderNumber,
-      userId: authUser ? authUser.userId : null,
-      customerName: customerName.trim(),
-      customerEmail: customerEmail.trim().toLowerCase(),
-      customerPhone: (customerPhone || '').trim(),
-      shippingAddress: normalizedAddress,
-      shippingMethod: shippingMethod || '',
-      items: mappedItems,
-      subtotal: finalSubtotal,
-      shippingFee: finalShippingFee,
-      discount: finalDiscount,
-      totalAmount: calculatedTotal,
-      paymentMethod: paymentMethod || 'cod',
-      paymentStatus: 'Pending',
-      orderStatus: 'Pending',
-      notes: notes || '',
+    const order = await prisma.order.create({
+      data: {
+        orderNumber,
+        userId: authUser ? authUser.userId : null,
+        customerName: customerName.trim(),
+        customerEmail: customerEmail.trim().toLowerCase(),
+        customerPhone: (customerPhone || '').trim(),
+        shippingAddress: normalizedAddress,
+        shippingMethod: shippingMethod || '',
+        items: mappedItems,
+        subtotal: finalSubtotal,
+        shippingFee: finalShippingFee,
+        discount: finalDiscount,
+        totalAmount: calculatedTotal,
+        paymentMethod: paymentMethod || 'cod',
+        paymentStatus: 'Pending',
+        orderStatus: 'Pending',
+        notes: notes || '',
+      },
     });
 
-    // Automatically decrement product stock for ordered items
-    for (const item of items) {
-      if (item.productId || (item.id && item.id.match(/^[0-9a-fA-F]{24}$/))) {
-        const prodId = item.productId || item.id;
-        await Product.findByIdAndUpdate(prodId, {
-          $inc: { stockQuantity: -Math.abs(parseInt(item.quantity || 1, 10)) },
-        }).catch(() => {});
+    for (const item of mappedItems) {
+      if (item.productId) {
+        await prisma.product
+          .update({
+            where: { id: item.productId },
+            data: { stockQuantity: { decrement: Math.abs(item.quantity) } },
+          })
+          .catch(() => {});
       }
     }
 
-    return NextResponse.json(serializeOrder(order.toJSON()), { status: 201 });
+    return NextResponse.json(serializeOrder(order), { status: 201 });
   } catch (error) {
     console.error('Create order error:', error);
     return NextResponse.json(

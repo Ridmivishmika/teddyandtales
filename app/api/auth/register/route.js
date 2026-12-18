@@ -1,11 +1,9 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import User from '@/models/User';
-import { hashPassword, signToken } from '@/lib/auth';
+import prisma from '@/lib/prisma';
+import { hashPassword, signToken, serializeUser } from '@/lib/auth';
 
 export async function POST(request) {
   try {
-    await connectDB();
     const body = await request.json();
     const {
       name,
@@ -31,7 +29,10 @@ export async function POST(request) {
       );
     }
 
-    const existingUser = await User.findOne({ email: email.toLowerCase().trim() });
+    const normalizedEmail = email.toLowerCase().trim();
+    const existingUser = await prisma.user.findUnique({
+      where: { email: normalizedEmail },
+    });
     if (existingUser) {
       return NextResponse.json(
         { message: 'An account with this email already exists' },
@@ -41,42 +42,28 @@ export async function POST(request) {
 
     const hashedPassword = await hashPassword(password);
 
-    // If this is the very first user in the database, promote to Admin
-    const userCount = await User.countDocuments();
+    const userCount = await prisma.user.count();
     const role = userCount === 0 ? 'Admin' : 'User';
 
-    const user = await User.create({
-      name: fullName,
-      email: email.toLowerCase().trim(),
-      password: hashedPassword,
-      phone: phone || phoneNumber || '',
-      address: address || '',
-      postalCode: postalCode || zipCode || '',
-      country: country || nationality || '',
-      role,
+    const user = await prisma.user.create({
+      data: {
+        name: fullName,
+        email: normalizedEmail,
+        password: hashedPassword,
+        phone: phone || phoneNumber || '',
+        address: address || '',
+        postalCode: postalCode || zipCode || '',
+        country: country || nationality || '',
+        role,
+      },
     });
 
     const token = signToken(user);
-    const nameParts = user.name.split(/\s+/);
-    const respFirstName = firstName || nameParts[0] || 'Customer';
-    const respLastName = lastName || nameParts.slice(1).join(' ') || '';
 
     return NextResponse.json(
       {
         token,
-        user: {
-          id: user._id.toString(),
-          name: user.name,
-          firstName: respFirstName,
-          lastName: respLastName,
-          email: user.email,
-          role: user.role,
-          phone: user.phone,
-          phoneNumber: user.phone,
-          address: user.address,
-          postalCode: user.postalCode,
-          country: user.country,
-        },
+        user: serializeUser(user),
       },
       { status: 201 }
     );

@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import connectDB from '@/lib/mongodb';
-import Order from '@/models/Order';
+import prisma from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,13 +13,11 @@ export async function GET(request) {
     const sessionId = searchParams.get('sessionId');
     const orderId = searchParams.get('orderId');
 
-    await connectDB();
-
     if (sessionId && sessionId.startsWith('mock_session_')) {
       if (orderId) {
-        await Order.findByIdAndUpdate(orderId, {
-          paymentStatus: 'Paid',
-          orderStatus: 'Confirmed',
+        await prisma.order.update({
+          where: { id: orderId },
+          data: { paymentStatus: 'Paid', orderStatus: 'Confirmed' },
         });
       }
       return NextResponse.json({ success: true, message: 'Mock payment verified successfully' });
@@ -35,10 +32,13 @@ export async function GET(request) {
     if (session.payment_status === 'paid') {
       const targetOrderId = orderId || session.client_reference_id || session.metadata?.orderId;
       if (targetOrderId) {
-        await Order.findByIdAndUpdate(targetOrderId, {
-          paymentStatus: 'Paid',
-          orderStatus: 'Confirmed',
-          stripeSessionId: sessionId,
+        await prisma.order.update({
+          where: { id: targetOrderId },
+          data: {
+            paymentStatus: 'Paid',
+            orderStatus: 'Confirmed',
+            stripeSessionId: sessionId,
+          },
         });
       }
       return NextResponse.json({ success: true, status: 'paid' });

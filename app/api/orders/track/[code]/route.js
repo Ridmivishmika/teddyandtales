@@ -1,24 +1,25 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Order from '@/models/Order';
+import prisma from '@/lib/prisma';
 import { serializeOrder } from '@/lib/orderUtils';
 
 export async function GET(request, { params }) {
   try {
     const { code: rawCode } = await params;
-    await connectDB();
     const code = decodeURIComponent(rawCode || '').trim();
 
     if (!code) {
       return NextResponse.json({ message: 'Tracking code or order number is required' }, { status: 400 });
     }
 
-    const order = await Order.findOne({
-      $or: [
-        { orderNumber: { $regex: new RegExp(`^${code}$`, 'i') } },
-        { trackingNumber: { $regex: new RegExp(`^${code}$`, 'i') } },
-      ],
-    }).lean();
+    const order = await prisma.order.findFirst({
+      where: {
+        OR: [
+          { id: code },
+          { orderNumber: { equals: code, mode: 'insensitive' } },
+          { trackingNumber: { equals: code, mode: 'insensitive' } },
+        ],
+      },
+    });
 
     if (!order) {
       return NextResponse.json({ message: 'Order not found with the provided code.' }, { status: 404 });

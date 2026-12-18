@@ -1,14 +1,12 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import SiteSettings from '@/models/SiteSettings';
+import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 
 export async function GET() {
   try {
-    await connectDB();
-    let settings = await SiteSettings.findOne();
+    let settings = await prisma.siteSettings.findFirst();
     if (!settings) {
-      settings = await SiteSettings.create({});
+      settings = await prisma.siteSettings.create({ data: {} });
     }
     return NextResponse.json(settings);
   } catch (error) {
@@ -23,14 +21,15 @@ export async function PUT(request) {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
-    await connectDB();
     const body = await request.json();
-
-    let settings = await SiteSettings.findOne();
+    let settings = await prisma.siteSettings.findFirst();
     if (!settings) {
-      settings = await SiteSettings.create(body);
+      settings = await prisma.siteSettings.create({ data: body });
     } else {
-      settings = await SiteSettings.findByIdAndUpdate(settings._id, body, { new: true });
+      settings = await prisma.siteSettings.update({
+        where: { id: settings.id },
+        data: body,
+      });
     }
 
     return NextResponse.json(settings);

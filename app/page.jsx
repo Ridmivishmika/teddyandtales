@@ -51,6 +51,19 @@ export default function StorefrontPage() {
         setBuyerToken(storedToken);
         setBuyerUser(parsedUser);
         setCartItems(loadUserCart(parsedUser));
+
+        // Verify stored session still exists in PostgreSQL; clear stale sessions automatically
+        api.getCurrentUser(storedToken).catch((err) => {
+          const msg = (err?.message || '').toLowerCase();
+          if (msg.includes('not found') || msg.includes('unauthorized')) {
+            localStorage.removeItem('teddy_buyer_token');
+            localStorage.removeItem('teddy_buyer_user');
+            clearUserCart(parsedUser);
+            setBuyerToken(null);
+            setBuyerUser(null);
+            setCartItems([]);
+          }
+        });
       }
     } catch (e) {
       console.error('Error loading stored state:', e);

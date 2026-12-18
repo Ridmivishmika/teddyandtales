@@ -1,9 +1,5 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Order from '@/models/Order';
-import Product from '@/models/Product';
-import User from '@/models/User';
-import Category from '@/models/Category';
+import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { serializeOrder } from '@/lib/orderUtils';
 
@@ -14,8 +10,6 @@ export async function GET(request) {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
-    await connectDB();
-
     const [
       totalOrders,
       pendingOrders,
@@ -24,22 +18,22 @@ export async function GET(request) {
       totalCategories,
       recentOrders,
       lowStockProducts,
-      ordersAgg,
+      salesAgg,
     ] = await Promise.all([
-      Order.countDocuments(),
-      Order.countDocuments({ orderStatus: 'Pending' }),
-      Product.countDocuments({ isActive: true }),
-      User.countDocuments(),
-      Category.countDocuments({ isActive: true }),
-      Order.find().sort({ createdAt: -1 }).limit(8).lean(),
-      Product.find({ stockQuantity: { $lte: 5 }, isActive: true }).limit(5).lean(),
-      Order.aggregate([
-        { $match: { orderStatus: { $ne: 'Cancelled' } } },
-        { $group: { _id: null, totalRevenue: { $sum: '$totalAmount' } } },
-      ]),
+      prisma.order.count(),
+      prisma.order.count({ where: { orderStatus: 'Pending' } }),
+      prisma.product.count({ where: { isActive: true } }),
+      prisma.user.count(),
+      prisma.category.count({ where: { isActive: true } }),
+      prisma.order.findMany({ orderBy: { createdAt: 'desc' }, take: 8 }),
+      prisma.product.findMany({ where: { stockQuantity: { lte: 5 }, isActive: true }, take: 5 }),
+      prisma.order.aggregate({
+        where: { orderStatus: { not: 'Cancelled' } },
+        _sum: { totalAmount: true },
+      }),
     ]);
 
-    const totalSales = ordersAgg.length > 0 ? ordersAgg[0].totalRevenue : 0;
+    const totalSales = salesAgg?._sum?.totalAmount || 0;
 
     return NextResponse.json({
       totalSales: parseFloat(totalSales.toFixed(2)),
@@ -51,7 +45,8 @@ export async function GET(request) {
       recentOrders: recentOrders.map(serializeOrder),
       lowStockProducts: lowStockProducts.map((p) => ({
         ...p,
-        id: p._id.toString(),
+        name: p.title,
+        stock: p.stockQuantity,
       })),
     });
   } catch (error) {

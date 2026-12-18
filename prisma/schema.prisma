@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  password   String
+  role       String   @default("User")
+  phone      String   @default("")
+  address    String   @default("")
+  city       String   @default("")
+  postalCode String   @default("")
+  country    String   @default("")
+  otpCode    String?
+  otpExpiry  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  description String    @default("")
+  imageUrl    String    @default("")
+  isActive    Boolean   @default(true)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id                    String          @id @default(cuid())
+  title                 String
+  description           String          @default("")
+  price                 Float
+  compareAtPrice        Float?
+  costPrice             Float?
+  sku                   String          @default("")
+  barcode               String          @default("")
+  stockQuantity         Int             @default(0)
+  categoryId            String?
+  category              Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryName          String          @default("General")
+  imageUrl              String          @default("")
+  images                Json            @default("[]")
+  isActive              Boolean         @default(true)
+  isFeatured            Boolean         @default(false)
+  badge                 String          @default("")
+  tags                  Json            @default("[]")
+  variants              Json            @default("[]")
+  shippingMethod        String          @default("")
+  shippingOptions       String          @default("")
+  shippingCost          Float           @default(0)
+  isFreeShipping        Boolean         @default(false)
+  estimatedDeliveryTime String          @default("")
+  handlingTime          String          @default("1 Business Day")
+  returnPolicy          String          @default("")
+  hasOffer              Boolean         @default(false)
+  offerType             String?
+  offerName             String?
+  offerDiscountPercent  Float           @default(0)
+  offerMinQuantity      Int             @default(1)
+  ratings               Json            @default("{\"average\":0,\"count\":0}")
+  reviews               ProductReview[]
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  orderNumber     String   @unique
+  userId          String?
+  customerName    String
+  customerEmail   String
+  customerPhone   String   @default("")
+  shippingAddress Json     @default("{}")
+  shippingMethod  String   @default("")
+  items           Json     @default("[]")
+  subtotal        Float    @default(0)
+  shippingFee     Float    @default(0)
+  discount        Float    @default(0)
+  totalAmount     Float    @default(0)
+  paymentMethod   String   @default("cod")
+  paymentStatus   String   @default("Pending")
+  orderStatus     String   @default("Pending")
+  trackingNumber  String   @default("")
+  shippingCarrier String   @default("")
+  trackingUrl     String   @default("")
+  notes           String   @default("")
+  stripeSessionId String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ProductReview {
+  id           String   @id @default(cuid())
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId       String?
+  customerName String
+  rating       Int
+  comment      String
+  isApproved   Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String   @default("")
+  subject   String   @default("General Inquiry")
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                    String   @id @default(cuid())
+  siteName              String   @default("Teddy & Tales")
+  tagline               String   @default("Whimsical stationery, art supplies & gifts")
+  announcementText      String   @default("Free shipping on orders over $50! 🧸")
+  heroTitle             String   @default("Stories written with love & whimsy")
+  heroSubtitle          String   @default("Explore handcrafted journals, cute plushies, fine stationery & joyful gifts.")
+  supportEmail          String   @default("support@teddyandtales.com")
+  supportPhone          String   @default("+1 (555) 345-6789")
+  shippingFee           Float    @default(5.0)
+  freeShippingThreshold Float    @default(50.0)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}

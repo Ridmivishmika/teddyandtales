@@ -1,25 +1,25 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Product from '@/models/Product';
-import Category from '@/models/Category';
+import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
+
+function formatProduct(prod) {
+  const imgs = Array.isArray(prod.images) ? prod.images : [];
+  return {
+    ...prod,
+    name: prod.title,
+    stock: prod.stockQuantity,
+    image: prod.imageUrl || imgs[0] || '',
+  };
+}
 
 export async function GET(request, { params }) {
   try {
     const { id } = await params;
-    await connectDB();
-    const product = await Product.findById(id).lean();
+    const product = await prisma.product.findUnique({ where: { id } });
     if (!product) {
       return NextResponse.json({ message: 'Product not found' }, { status: 404 });
     }
-
-    return NextResponse.json({
-      ...product,
-      id: product._id.toString(),
-      name: product.title,
-      stock: product.stockQuantity,
-      image: product.imageUrl || (product.images && product.images[0]) || '',
-    });
+    return NextResponse.json(formatProduct(product));
   } catch (error) {
     return NextResponse.json({ message: error.message || 'Product not found' }, { status: 404 });
   }
@@ -33,9 +33,7 @@ export async function PUT(request, { params }) {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
-    await connectDB();
     const body = await request.json();
-
     const {
       title,
       name,
@@ -107,36 +105,29 @@ export async function PUT(request, { params }) {
     if (offerMinQuantity !== undefined) updateData.offerMinQuantity = parseInt(offerMinQuantity, 10) || 1;
 
     if (categoryId) {
-      if (categoryId.match(/^[0-9a-fA-F]{24}$/)) {
-        updateData.category = categoryId;
-        const cat = await Category.findById(categoryId);
-        if (cat) updateData.categoryName = cat.name;
+      const cat = await prisma.category.findFirst({
+        where: { OR: [{ id: categoryId }, { name: categoryId }] },
+      });
+      if (cat) {
+        updateData.categoryId = cat.id;
+        updateData.categoryName = cat.name;
       } else {
-        const cat = await Category.findOne({ name: categoryId });
-        if (cat) {
-          updateData.category = cat._id;
-          updateData.categoryName = cat.name;
-        } else {
-          updateData.categoryName = categoryId;
-        }
+        updateData.categoryName = categoryId;
       }
     } else if (categoryName) {
       updateData.categoryName = categoryName;
     }
 
-    const updated = await Product.findByIdAndUpdate(id, updateData, { new: true }).lean();
-    if (!updated) {
+    const updated = await prisma.product.update({
+      where: { id },
+      data: updateData,
+    });
+
+    return NextResponse.json(formatProduct(updated));
+  } catch (error) {
+    if (error.code === 'P2025') {
       return NextResponse.json({ message: 'Product not found' }, { status: 404 });
     }
-
-    return NextResponse.json({
-      ...updated,
-      id: updated._id.toString(),
-      name: updated.title,
-      stock: updated.stockQuantity,
-      image: updated.imageUrl || (updated.images && updated.images[0]) || '',
-    });
-  } catch (error) {
     console.error('Update product error:', error);
     return NextResponse.json({ message: error.message }, { status: 500 });
   }
@@ -150,14 +141,12 @@ export async function DELETE(request, { params }) {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
-    await connectDB();
-    const deleted = await Product.findByIdAndDelete(id);
-    if (!deleted) {
-      return NextResponse.json({ message: 'Product not found' }, { status: 404 });
-    }
-
+    await prisma.product.delete({ where: { id } });
     return NextResponse.json({ message: 'Product deleted successfully' });
   } catch (error) {
+    if (error.code === 'P2025') {
+      return NextResponse.json({ message: 'Product not found' }, { status: 404 });
+    }
     return NextResponse.json({ message: error.message }, { status: 500 });
   }
 }

@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import User from '@/models/User';
+import prisma from '@/lib/prisma';
 import { getUserFromRequest, serializeUser } from '@/lib/auth';
 
 export async function GET(request) {
@@ -10,8 +9,9 @@ export async function GET(request) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
     }
 
-    await connectDB();
-    const user = await User.findById(authUser.userId).select('-password');
+    const user = await prisma.user.findUnique({
+      where: { id: authUser.userId },
+    });
     if (!user) {
       return NextResponse.json({ message: 'User not found' }, { status: 404 });
     }
@@ -33,7 +33,6 @@ export async function PUT(request) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
     }
 
-    await connectDB();
     const body = await request.json();
     const {
       name,
@@ -53,27 +52,26 @@ export async function PUT(request) {
     const resolvedPhone = phone !== undefined ? phone : phoneNumber;
     const resolvedCountry = country !== undefined ? country : nationality;
 
-    const updatedUser = await User.findByIdAndUpdate(
-      authUser.userId,
-      {
-        ...(resolvedName && { name: resolvedName }),
-        ...(email && { email: email.trim().toLowerCase() }),
-        ...(resolvedPhone !== undefined && { phone: resolvedPhone || '' }),
-        ...(address !== undefined && { address: address || '' }),
-        ...(city !== undefined && { city }),
-        ...(postalCode !== undefined && { postalCode }),
-        ...(resolvedCountry !== undefined && { country: resolvedCountry || '' }),
-      },
-      { new: true, runValidators: true }
-    ).select('-password');
+    const updateData = {};
+    if (resolvedName) updateData.name = resolvedName;
+    if (email) updateData.email = email.trim().toLowerCase();
+    if (resolvedPhone !== undefined) updateData.phone = resolvedPhone || '';
+    if (address !== undefined) updateData.address = address || '';
+    if (city !== undefined) updateData.city = city || '';
+    if (postalCode !== undefined) updateData.postalCode = postalCode || '';
+    if (resolvedCountry !== undefined) updateData.country = resolvedCountry || '';
 
-    if (!updatedUser) {
-      return NextResponse.json({ message: 'User not found' }, { status: 404 });
-    }
+    const updatedUser = await prisma.user.update({
+      where: { id: authUser.userId },
+      data: updateData,
+    });
 
     return NextResponse.json(serializeUser(updatedUser));
   } catch (error) {
     console.error('Update profile error:', error);
+    if (error.code === 'P2025') {
+      return NextResponse.json({ message: 'User not found' }, { status: 404 });
+    }
     return NextResponse.json(
       { message: error.message || 'Failed to update user profile' },
       { status: 500 }

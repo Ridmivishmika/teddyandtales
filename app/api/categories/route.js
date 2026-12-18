@@ -1,18 +1,14 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Category from '@/models/Category';
+import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 
 export async function GET() {
   try {
-    await connectDB();
-    const categories = await Category.find({ isActive: true }).sort({ name: 1 }).lean();
-    return NextResponse.json(
-      categories.map((c) => ({
-        ...c,
-        id: c._id.toString(),
-      }))
-    );
+    const categories = await prisma.category.findMany({
+      where: { isActive: true },
+      orderBy: { name: 'asc' },
+    });
+    return NextResponse.json(categories);
   } catch (error) {
     console.error('Fetch categories error:', error);
     return NextResponse.json(
@@ -29,7 +25,6 @@ export async function POST(request) {
       return NextResponse.json({ message: 'Forbidden. Admin role required.' }, { status: 403 });
     }
 
-    await connectDB();
     const body = await request.json();
     const { name, description, imageUrl } = body;
 
@@ -37,15 +32,20 @@ export async function POST(request) {
       return NextResponse.json({ message: 'Category name is required' }, { status: 400 });
     }
 
-    const existing = await Category.findOne({ name: name.trim() });
+    const trimmedName = name.trim();
+    const existing = await prisma.category.findUnique({
+      where: { name: trimmedName },
+    });
     if (existing) {
       return NextResponse.json({ message: 'Category with this name already exists' }, { status: 409 });
     }
 
-    const category = await Category.create({
-      name: name.trim(),
-      description: description || '',
-      imageUrl: imageUrl || '',
+    const category = await prisma.category.create({
+      data: {
+        name: trimmedName,
+        description: description || '',
+        imageUrl: imageUrl || '',
+      },
     });
 
     return NextResponse.json(category, { status: 201 });

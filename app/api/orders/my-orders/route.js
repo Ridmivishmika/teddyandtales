@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
-import connectDB from '@/lib/mongodb';
-import Order from '@/models/Order';
+import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { serializeOrder } from '@/lib/orderUtils';
 
@@ -11,12 +10,15 @@ export async function GET(request) {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
     }
 
-    await connectDB();
-    const orders = await Order.find({
-      $or: [{ userId: authUser.userId }, { customerEmail: authUser.email.toLowerCase() }],
-    })
-      .sort({ createdAt: -1 })
-      .lean();
+    const orders = await prisma.order.findMany({
+      where: {
+        OR: [
+          { userId: authUser.userId },
+          { customerEmail: authUser.email.toLowerCase() },
+        ],
+      },
+      orderBy: { createdAt: 'desc' },
+    });
 
     return NextResponse.json(orders.map(serializeOrder));
   } catch (error) {
